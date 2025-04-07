@@ -13,5 +13,5 @@ Our goal/vision is to create a website where users can log in and write reviews 
 
 ### Frameworks
 
-- Front-end: [React](https://react.dev)
-- Back-end: [flask](https://flask.palletsprojects.com/en/stable/), or [firebase](https://firebase.google.com), or [Django](https://www.djangoproject.com)
+- Front-end: [React](https://react.dev) with [vite](https://vite.dev/guide/)
+- Back-end: Python with either [flask](https://flask.palletsprojects.com/en/stable/) or [Django](https://www.djangoproject.com)
