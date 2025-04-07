@@ -15,3 +15,9 @@ Our goal/vision is to create a website where users can log in and write reviews 
 
 - Front-end: [React](https://react.dev) with [vite](https://vite.dev/guide/)
 - Back-end: Python with either [flask](https://flask.palletsprojects.com/en/stable/) or [Django](https://www.djangoproject.com)
+
+## Front end ideas
+
+![home](figma/profile%20page-2.jpg)
+![search1](figma/overall%20search%20and%20filter%20page.jpg)
+![search2](figma/page%20for%20specific%20item.jpg)
