@@ -11,4 +11,7 @@ Our goal/vision is to create a website where users can log in and write reviews 
 
 ## Technical requirements
 
-Under construction...
+### Frameworks
+
+- Front-end: [React](https://react.dev)
+- Back-end: [flask](https://flask.palletsprojects.com/en/stable/), or [firebase](https://firebase.google.com), or [Django](https://www.djangoproject.com)
