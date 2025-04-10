@@ -20,9 +20,8 @@ Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 - Front-end: 
     - [React](https://react.dev) (in typescript) with [vite](https://vite.dev/guide/)
 - Back-end: 
-    - [Firebase](https://firebase.google.com) with python
+    - [Firebase](https://firebase.google.com) with python (both database and authentication)
     - [IMDb API](https://rapidapi.com/ntd119/api/imdb-com) (from rapidapi)
-    - [Auth0](https://auth0.com/docs) for authentication or what is provided by firebase
 
 ## Front end ideas
 
