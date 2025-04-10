@@ -9,8 +9,7 @@ Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 - Users should be able to log in to review their favorite show/film
 - Users should be able to see other reviews from other users
 - Users should be able to search for shows with filters
-- Users should be able to create lists of shows they like
-- Users should be able to keep track of progress (have watched, plan to watch, on episode 3, etc.)
+- (Optional) Users should be able to create lists of shows they like
 - (Optional) Users should be able to see generated recommendations based on preferences
 
 
