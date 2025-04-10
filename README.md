@@ -22,7 +22,7 @@ Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 - Back-end: 
     - [Firebase](https://firebase.google.com) with python
     - [IMDb API](https://rapidapi.com/ntd119/api/imdb-com) (from rapidapi)
-    - [Auth0](https://auth0.com/docs) for authentication
+    - [Auth0](https://auth0.com/docs) for authentication or what is provided by firebase
 
 ## Front end ideas
 
