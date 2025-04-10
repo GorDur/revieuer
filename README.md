@@ -6,15 +6,24 @@ Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 
 ## Functional requrements
 
-Our goal/vision is to create a website where users can log in and write reviews for movies/books/manga. Users should also be able to look at reviews for a specific title and upvote or like as they please. There should also be a search function with specific filtering for finding specific titles that a user is looking for. Each user should also have generated recommendations based on user preferences (what they have liked before/seen recently and enjoyed). Users should also be able to create lists with for example movies to see that can be shared with other users. For series/books, users should be able to keep track of their progress, i.e., how many episodes/chapters that have been watched/read.
+- Users should be able to log in to review their favorite show/film
+- Users should be able to see other reviews from other users
+- Users should be able to search for shows with filters
+- Users should be able to create lists of shows they like
+- Users should be able to keep track of progress (have watched, plan to watch, on episode 3, etc.)
+- (Optional) Users should be able to see generated recommendations based on preferences
 
 
 ## Technical requirements
 
 ### Frameworks
 
-- Front-end: [React](https://react.dev) with [vite](https://vite.dev/guide/)
-- Back-end: Python with either [flask](https://flask.palletsprojects.com/en/stable/) or [Django](https://www.djangoproject.com)
+- Front-end: 
+    - [React](https://react.dev) (in typescript) with [vite](https://vite.dev/guide/)
+- Back-end: 
+    - [Firebase](https://firebase.google.com) with python
+    - [IMDb API](https://rapidapi.com/ntd119/api/imdb-com) (from rapidapi)
+    - [Auth0](https://auth0.com/docs) for authentication
 
 ## Front end ideas
 
