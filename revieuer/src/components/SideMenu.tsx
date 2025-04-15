@@ -55,7 +55,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
 
     return (
         <aside
-        className="w-64 max-w-full p-4 h-full"
+        className="w-64 min-h-screen max-w-full p-4 h-full"
         style={{ backgroundColor }}
         >
             <div className="logo-full">
