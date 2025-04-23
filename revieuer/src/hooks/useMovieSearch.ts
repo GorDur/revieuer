@@ -49,6 +49,7 @@ export function useMovieSearch() {
       const result = await response.json();
       const data = result?.data?.mainSearch?.edges || [];
       setResults(data);
+      console.log("Search results:", data);
     } catch (err) {
       setError("Failed to fetch movies");
       console.error(err);
