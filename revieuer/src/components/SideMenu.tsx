@@ -3,7 +3,6 @@ import { Range } from "react-range";
 import GenreButton from "./GenreButton";
 import ApplyAllFiltersButton from "./ApplyAllFiltersButton";
 import Search from "./Search";
-import { useMovieSearch } from "../hooks/useMovieSearch";
 
 type Genre = {
   id: string;
@@ -50,20 +49,30 @@ const genres: Genre[] = [
 
 const MIN = 0;
 const MAX = 10;
-
 type SideMenuProps = {
+  searchMovies: (query: string) => void;
   backgroundColor?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  results: any[]; // can refine later
+  loading: boolean;
+  error: string | null;
 };
 
-const SideMenu: React.FC<SideMenuProps> = ({ backgroundColor = "#a3a3a3" }) => {
+const SideMenu: React.FC<SideMenuProps> = ({
+  searchMovies,
+  backgroundColor = "#a3a3a3",
+  results,
+  loading,
+  error,
+}) => {
+  // Keep local UI state
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [ratingValues, setRatingValues] = useState<number[]>([MIN, MAX]);
-  const { results, searchMovies, loading, error } = useMovieSearch();
 
   const handleSearch = () => {
     if (searchQuery.trim() !== "") {
-      searchMovies(searchQuery);
+      searchMovies(searchQuery); // directly call this
     }
   };
 
@@ -90,7 +99,7 @@ const SideMenu: React.FC<SideMenuProps> = ({ backgroundColor = "#a3a3a3" }) => {
     console.log("Applying search for:", searchQuery);
     console.log("Applying filters:", filters);
 
-    console.log("Results:", results);
+    console.log(results);
 
     // apply filters to results
   };

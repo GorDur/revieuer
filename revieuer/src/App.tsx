@@ -1,11 +1,14 @@
 import React from "react";
-import SideMenu from "./components/SideMenu";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home.tsx";
 
 const App: React.FC = () => {
   return (
-    <div className="flex">
-      <SideMenu />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />}/>
+      </Routes>
+    </BrowserRouter>
   );
 };
 

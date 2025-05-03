@@ -1,29 +1,16 @@
 import { useState } from "react";
 
-export interface TitleText {
-  text: string;
-  isOriginalTitle: boolean;
-}
-
-export interface PrimaryImage {
-  url: string;
-}
-
-export interface Entity {
-  primaryImage?: PrimaryImage;
-  titleText: TitleText;
-}
-
-export interface Node {
-  entity: Entity;
-}
-
-export interface Edge {
-  node: Node;
+export interface Movie {
+  imdb_id: string;
+  title: string;
+  rating: number;
+  image_url?: string;
+  plot: string;
+  year: number;
 }
 
 export function useFindById() {
-  const [results, setResults] = useState<Edge[]>([]);
+  const [result, setResult] = useState<Movie | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<null | string>(null);
 
@@ -42,21 +29,18 @@ export function useFindById() {
     setError(null);
 
     try {
-      const url = `https://moviesminidatabase.p.rapidapi.com/movie/id/${encodeURIComponent(
-        ID
-      )}/`;
+      const url = `https://moviesminidatabase.p.rapidapi.com/movie/id/${encodeURIComponent(ID)}/`;
       const response = await fetch(url, options);
       const result = await response.json();
-      const data = result?.results || [];
-      setResults(data);
-      console.log("Search results:", data);
+      setResult(result?.results ?? null);
+      console.log("Search result:", result?.results);
     } catch (err) {
-      setError("Failed to fetch movies");
+      setError("Failed to fetch movie");
       console.error(err);
     } finally {
       setLoading(false);
     }
   };
 
-  return { results, findById, loading, error };
+  return { result, findById, loading, error };
 }
