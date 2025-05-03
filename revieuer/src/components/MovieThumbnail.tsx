@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
 import { useFindById } from "../hooks/useFindById";
+import { Link } from "react-router-dom";
 import {
   THUMBNAIL_WIDTH,
   THUMBNAIL_HEIGHT,
@@ -22,27 +23,30 @@ const MovieThumbnail: React.FC<MovieThumbnailProps> = ({ id, title }) => {
     result?.image_url || "https://via.placeholder.com/150x220?text=No+Image";
 
   return (
-    <div
-      className="rounded-xl overflow-hidden shadow-md bg-white hover:scale-105 transition"
-      style={{ width: THUMBNAIL_WIDTH, height: THUMBNAIL_HEIGHT }}
-    >
-      <img
-        src={imageUrl}
-        alt={title}
-        className="object-cover"
-        style={{ width: "100%", height: IMAGE_HEIGHT }}
-      />
-      <div className="p-2 flex-grow flex flex-col justify-between">
-        <h3 className="text-base font-semibold text-black whitespace-nowrap overflow-hidden text-ellipsis w-full">
-          {title || "No title"}
-        </h3>
-        {loading && <p className="text-sm text-gray-500">Loading...</p>}
-        {error && <p className="text-sm text-red-500">Error</p>}
-        {result && !loading && (
-          <p className="text-sm text-gray-700">IMDb rating: ⭐ {result.rating}</p>
-        )}
+    <Link to={`/${id}`}>
+      <div
+        className="rounded-xl overflow-hidden shadow-md bg-white hover:scale-105 transition"
+        style={{ width: THUMBNAIL_WIDTH, height: THUMBNAIL_HEIGHT }}
+      >
+        <img
+          src={imageUrl}
+          alt={title}
+          className="object-cover"
+          style={{ width: "100%", height: IMAGE_HEIGHT }}
+        />
+        <div className="p-2 flex-grow flex flex-col justify-between">
+          <h3 className="text-base font-semibold text-black whitespace-nowrap overflow-hidden text-ellipsis w-full">
+            {title || "No title"}
+          </h3>
+          {loading && <p className="text-sm text-gray-500">Loading...</p>}
+          {error && <p className="text-sm text-red-500">Error</p>}
+          {result && !loading && (
+            <p className="text-sm text-gray-700">IMDb rating: {result.rating} ⭐ </p>
+          )}
+        </div>
       </div>
-    </div>
+    </Link>
+    
   );
 };
 

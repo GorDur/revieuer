@@ -7,6 +7,9 @@ export interface Movie {
   image_url?: string;
   plot: string;
   year: number;
+  description: string;
+  release: string;
+  trailer: string;
 }
 
 export function useFindById() {
