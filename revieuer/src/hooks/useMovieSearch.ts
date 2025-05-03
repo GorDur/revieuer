@@ -34,7 +34,7 @@ export function useMovieSearch() {
       method: "GET",
       headers: {
         "x-rapidapi-key": import.meta.env.VITE_RAPIDAPI_KEY,
-        "x-rapidapi-host": import.meta.env.VITE_RAPIDAPI_HOST,
+        "x-rapidapi-host": import.meta.env.VITE_RAPIDAPI_HOST1,
       },
     };
 
@@ -42,12 +42,12 @@ export function useMovieSearch() {
     setError(null);
 
     try {
-      const url = `https://imdb-com.p.rapidapi.com/search?searchTerm=${encodeURIComponent(
+      const url = `https://moviesminidatabase.p.rapidapi.com/movie/imdb_id/byTitle/${encodeURIComponent(
         searchTerm
-      )}`;
+      )}/`;
       const response = await fetch(url, options);
       const result = await response.json();
-      const data = result?.data?.mainSearch?.edges || [];
+      const data = result?.results || [];
       setResults(data);
       console.log("Search results:", data);
     } catch (err) {
