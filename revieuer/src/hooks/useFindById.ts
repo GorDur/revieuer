@@ -1,62 +1,83 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-export interface TitleText {
-  text: string;
-  isOriginalTitle: boolean;
+export interface Other {
+  gen: Array<{ id: number; genre: string }>;
+  keywords: Array<{ id: number; keyword: string }>;
 }
 
-export interface PrimaryImage {
-  url: string;
+export interface MovieDetail {
+  imdb_id: string;
+  title: string;
+  year: number;
+  popularity: number;
+  description: string;
+  content_rating: string;
+  movie_length: number;
+  rating: number;
+  created_at: string;
+  trailer: string;
+  image_url: string;
+  release: string;
+  plot: string;
+  banner: string;
+  type: string;
+  more_like_this: Other;
 }
 
-export interface Entity {
-  primaryImage?: PrimaryImage;
-  titleText: TitleText;
+interface ApiResponse {
+  results: MovieDetail;
 }
 
-export interface Node {
-  entity: Entity;
-}
-
-export interface Edge {
-  node: Node;
-}
-
-export function useFindById() {
-  const [results, setResults] = useState<Edge[]>([]);
+export function useFindById(ids: string[]) {
+  const [details, setDetails] = useState<MovieDetail[]>([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<null | string>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  const findById = async (ID: string) => {
-    if (!ID) return;
+  useEffect(() => {
+    if (ids.length === 0) {
+      setDetails([]);
+      return;
+    }
 
-    const options = {
-      method: "GET",
-      headers: {
-        "x-rapidapi-key": import.meta.env.VITE_RAPIDAPI_KEY,
-        "x-rapidapi-host": import.meta.env.VITE_RAPIDAPI_HOST1,
-      },
-    };
-
+    let cancelled = false;
     setLoading(true);
     setError(null);
 
-    try {
-      const url = `https://moviesminidatabase.p.rapidapi.com/movie/id/${encodeURIComponent(
-        ID
-      )}/`;
-      const response = await fetch(url, options);
-      const result = await response.json();
-      const data = result?.results || [];
-      setResults(data);
-      console.log("Search results:", data);
-    } catch (err) {
-      setError("Failed to fetch movies");
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
+    (async () => {
+      try {
+        const options = {
+          method: "GET",
+          headers: {
+            "x-rapidapi-key": import.meta.env.VITE_RAPIDAPI_KEY,
+            "x-rapidapi-host": import.meta.env.VITE_RAPIDAPI_HOST1,
+          },
+        };
 
-  return { results, findById, loading, error };
+        const promises = ids.map((id) =>
+          fetch(
+            `https://moviesminidatabase.p.rapidapi.com/movie/id/${encodeURIComponent(
+              id
+            )}/`,
+            options
+          )
+            .then((r) => r.json())
+            .then((json: ApiResponse) => json.results)
+        );
+
+        const resultArray = await Promise.all(promises);
+        if (!cancelled) setDetails(resultArray);
+      } catch (err) {
+        console.error(err);
+        if (!cancelled) setError("Failed to fetch movie details");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [ids]);
+
+  return { details, loading, error };
 }

@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { Range } from "react-range";
 import GenreButton from "./GenreButton";
 import ApplyAllFiltersButton from "./ApplyAllFiltersButton";
 import Search from "./Search";
-import { useMovieSearch } from "../hooks/useMovieSearch";
+import { useMovieSearch, MovieResult } from "../hooks/useMovieSearch";
+import { useFindById, MovieDetail } from "../hooks/useFindById";
 
 type Genre = {
   id: string;
@@ -59,7 +60,27 @@ const SideMenu: React.FC<SideMenuProps> = ({ backgroundColor = "#a3a3a3" }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [ratingValues, setRatingValues] = useState<number[]>([MIN, MAX]);
-  const { results, searchMovies, loading, error } = useMovieSearch();
+
+
+  // 1) run the title search
+  const {
+    results: searchResults,
+    searchMovies,
+    loading: searching,
+    error: searchError,
+  } = useMovieSearch();
+
+  const ids = useMemo(
+    () => searchResults.map((m: MovieResult) => m.imdb_id),
+    [searchResults]
+  ); 
+
+  const {
+    details: movieDetails,
+    loading: loadingDetails,
+    error: detailsError,
+  } = useFindById(ids); // Added: call useFindById with ids
+
 
   const handleSearch = () => {
     if (searchQuery.trim() !== "") {
@@ -78,7 +99,11 @@ const SideMenu: React.FC<SideMenuProps> = ({ backgroundColor = "#a3a3a3" }) => {
     setRatingValues(values);
   };
 
-  const handleApplyFilters = () => {
+  const handleApplyFilters = async () => {
+    const trimmed = searchQuery.trim();
+    if (trimmed) {
+      await searchMovies(trimmed); // Ensures searchResults and ids update
+    }
     const filters: Filters = {
       genres: selectedGenres,
       ratingRange: {
@@ -90,7 +115,7 @@ const SideMenu: React.FC<SideMenuProps> = ({ backgroundColor = "#a3a3a3" }) => {
     console.log("Applying search for:", searchQuery);
     console.log("Applying filters:", filters);
 
-    console.log("Results:", results);
+    console.log("Results:", movieDetails);
 
     // apply filters to results
   };
@@ -115,8 +140,8 @@ const SideMenu: React.FC<SideMenuProps> = ({ backgroundColor = "#a3a3a3" }) => {
           onEnter={handleSearch}
         />
 
-        {loading && <p>Loading...</p>}
-        {error && <p>{error}</p>}
+      {searching && <p>Searching titles…</p>}
+      {searchError && <p className="text-red-600">{searchError}</p>}
       </div>
 
       <div className="mt-6">

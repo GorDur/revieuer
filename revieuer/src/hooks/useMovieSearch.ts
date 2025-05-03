@@ -1,34 +1,24 @@
 import { useState } from "react";
 
-export interface TitleText {
-  text: string;
-  isOriginalTitle: boolean;
+export interface MovieResult {
+  imdb_id: string;
+  title: string;
 }
 
-export interface PrimaryImage {
-  url: string;
-}
-
-export interface Entity {
-  primaryImage?: PrimaryImage;
-  titleText: TitleText;
-}
-
-export interface Node {
-  entity: Entity;
-}
-
-export interface Edge {
-  node: Node;
+interface ApiResponse {
+  results: MovieResult[];
 }
 
 export function useMovieSearch() {
-  const [results, setResults] = useState<Edge[]>([]);
+  const [results, setResults] = useState<MovieResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<null | string>(null);
 
   const searchMovies = async (searchTerm: string) => {
-    if (!searchTerm) return;
+    if (!searchTerm.trim()) {
+      setResults([]);
+      return;
+    }
 
     const options = {
       method: "GET",
@@ -46,10 +36,19 @@ export function useMovieSearch() {
         searchTerm
       )}/`;
       const response = await fetch(url, options);
-      const result = await response.json();
+      const result = (await response.json()) as ApiResponse;
       const data = result?.results || [];
-      setResults(data);
-      console.log("Search results:", data);
+
+      const escapedQuery = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const exactWordRE = new RegExp(`\\b${escapedQuery}\\b`, "i");
+
+      const filtered = data
+      .filter((item) => exactWordRE.test(item.title))
+      .slice(0, 6);
+
+
+      setResults(filtered);
+      console.log("Search results:", filtered);
     } catch (err) {
       setError("Failed to fetch movies");
       console.error(err);
