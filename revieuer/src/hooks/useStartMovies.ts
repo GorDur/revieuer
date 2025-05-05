@@ -1,31 +1,15 @@
 import { useState } from "react";
 
-export interface TitleText {
-  text: string;
-  isOriginalTitle: boolean;
-}
-
-export interface PrimaryImage {
-  url: string;
-}
-
-export interface Entity {
-  primaryImage?: PrimaryImage;
-  titleText: TitleText;
-}
-
-export interface Node {
-  entity: Entity;
-}
-
-export interface Edge {
-  node: Node;
+export interface StartMovie {
+  imdb_id: string;
+  title: string;
+  rating: number;
 }
 
 export function useStartMovies() {
-  const [results, setResults] = useState<Edge[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<null | string>(null);
+  const [startResults, setResults] = useState<StartMovie[]>([]);
+  const [startLoading, setLoading] = useState(false);
+  const [startError, setError] = useState<null | string>(null);
 
   const startMovies = async () => {
     const options = {
@@ -43,7 +27,7 @@ export function useStartMovies() {
       const url = `https://moviesminidatabase.p.rapidapi.com/movie/order/byRating/`;
       const response = await fetch(url, options);
       const result = await response.json();
-      const data = result?.results || [];
+      const data = (result?.results || []).slice(0, 30);
       setResults(data);
       console.log("Search results:", data);
     } catch (err) {
@@ -54,5 +38,5 @@ export function useStartMovies() {
     }
   };
 
-  return { results, startMovies, loading, error };
+  return { startResults, startMovies, startLoading, startError };
 }

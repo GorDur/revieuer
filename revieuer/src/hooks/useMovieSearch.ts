@@ -44,7 +44,7 @@ export function useMovieSearch() {
 
       const filtered = data
       .filter((item) => exactWordRE.test(item.title))
-      .slice(0, 6);
+      .slice(0, 30);
 
 
       setResults(filtered);
