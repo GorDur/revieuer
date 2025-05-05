@@ -4,13 +4,15 @@ Here is our functional and technological specification for this project in TDDD2
 
 Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 
-## Functional requrements
+## Functional requirements
 
-- Users should be able to log in to review their favorite show/film
+- Users should be able to log in to review their favorite movie
 - Users should be able to see other reviews from other users
+- Users should be able to vote on other users' reviews
+- Users should be able to view information about a movie such as rating (IMDb), description etc.
 - Users should be able to search for shows with filters
-- (Optional) Users should be able to create lists of shows they like
-- (Optional) Users should be able to see generated recommendations based on preferences
+- Users should be able to create lists of movies they like
+- Users should be able to see generated recommendations based on preferences
 
 
 ## Technical requirements
@@ -20,8 +22,8 @@ Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 - Front-end: 
     - [React](https://react.dev) (in typescript) with [vite](https://vite.dev/guide/)
 - Back-end: 
-    - [Firebase](https://firebase.google.com) with python (both database and authentication)
-    - [IMDb API](https://rapidapi.com/ntd119/api/imdb-com) (from rapidapi)
+    - [Firebase](https://firebase.google.com) (both database and authentication)
+    - [MoviesMiniDatabase](https://rapidapi.com/SAdrian/api/moviesminidatabase) (from rapidapi)
 
 ## Front end ideas
 
