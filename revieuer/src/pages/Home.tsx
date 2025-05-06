@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useMovieSearch } from "../hooks/useMovieSearch";
 import { useStartMovies } from "../hooks/useStartMovies";
 import SideMenu from "../components/SideMenu";
-import MovieList from "./MovieList";
+import MovieList from "../components/MovieList";
 
 const Home: React.FC = () => {
   const { searchMovies, results, loading, error } = useMovieSearch();

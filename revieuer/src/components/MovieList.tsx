@@ -1,5 +1,5 @@
 import React from "react";
-import MovieThumbnail from "../components/MovieThumbnail";
+import MovieThumbnail from "./MovieThumbnail";
 import { SearchResult } from "../hooks/useMovieSearch";
 
 type MovieListProps = {
@@ -7,7 +7,6 @@ type MovieListProps = {
 };
 
 const MovieList: React.FC<MovieListProps> = ({ results }) => {
-  console.log("Rendering thumbnails for:", results);
 
   return (
     <div className="min-h-screen max-w">

@@ -21,7 +21,7 @@ const MoviePage: React.FC = () => {
     <div className="p-4 max-w-4xl mx-auto">
       <button
         onClick={() => navigate(-1)}
-        className="mb-4 px-4 py-2 bg-green-700 hover:bg-green-400 rounded"
+        className="mb-4 px-4 py-2 bg-green-100 hover:bg-green-400 rounded"
       >
         ← Back
       </button>
@@ -32,7 +32,7 @@ const MoviePage: React.FC = () => {
         alt={result.title}
         className="w-full max-w-sm mb-4"
       />
-      <p className="text-gray-100">{result.plot}</p>
+      <p className="text-gray-700">{result.plot}</p>
       {/* Add more fields as desired */}
     </div>
   );

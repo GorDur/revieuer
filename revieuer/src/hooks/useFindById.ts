@@ -10,6 +10,8 @@ export interface Movie {
   description: string;
   release: string;
   trailer: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  gen: any[];
 }
 
 export function useFindById() {
