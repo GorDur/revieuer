@@ -49,33 +49,26 @@ const genres: Genre[] = [
 const MIN = 0;
 const MAX = 10;
 type SideMenuProps = {
-  searchMovies: (query: string) => void;
   onSearch: (query: string) => Promise<void>;
-  onFilterGenre: (genre: string) => Promise<void>
   backgroundColor?: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  results: any[]; // can refine later
   loading: boolean;
   error: string | null;
 };
 
 const SideMenu: React.FC<SideMenuProps> = ({
-  searchMovies,
   onSearch, // include this in destructuring
-  onFilterGenre,
   backgroundColor = "#a3a3a3",
-  results,
   loading,
   error,
 }) => {
-  // Keep local UI state
+
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [ratingValues, setRatingValues] = useState<number[]>([MIN, MAX]);
 
   const handleSearch = () => {
     if (searchQuery.trim() !== "") {
-      onSearch(searchQuery); // directly call this
+      onSearch(searchQuery);
     }
   };
 
@@ -100,11 +93,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
     };
   
     console.log("Applying filters:", filters);
-  
-    if (selectedGenres.length > 0) {
-      const genre = selectedGenres[0]; // only one genre supported
-      onFilterGenre(genre); // ✅ trigger genre filter
-    }
+    // TODO: apply filters
   };
 
   return (
