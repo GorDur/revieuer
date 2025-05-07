@@ -5,10 +5,10 @@ import ApplyAllFiltersButton from "./ApplyAllFiltersButton";
 import Search from "./Search";
 
 type Genre = {
-  genre: string
+  genre: string;
 };
 
-type Filters = {
+export type Filters = {
   genres: string[];
   ratingRange: {
     min: number;
@@ -17,33 +17,33 @@ type Filters = {
 };
 
 const genres: Genre[] = [
-  {genre:"Adventure"},
-  {genre:"Family"},
-  {genre:"Fantasy"},
-  {genre:"Crime"},
-  {genre:"Drama"},
-  {genre:"Comedy"},
-  {genre:"Animation"},
-  {genre:"Sci-Fi"},
-  {genre:"Sport"},
-  {genre:"Action"},
-  {genre:"Thriller"},
-  {genre:"Mystery"},
-  {genre:"Western"},
-  {genre:"Romance"},
-  {genre:"Biography"},
-  {genre:"Horror"},
-  {genre:"War"},
-  {genre:"Musical"},
-  {genre:"History"},
-  {genre:"Music"},
-  {genre:"Documentary"},
-  {genre:"Short"},
-  {genre:"Talk-Show"},
-  {genre:"Game-Show"},
-  {genre:"Reality-TV"},
-  {genre:"News"},
-  {genre:"Adult"}
+  { genre: "Adventure" },
+  { genre: "Family" },
+  { genre: "Fantasy" },
+  { genre: "Crime" },
+  { genre: "Drama" },
+  { genre: "Comedy" },
+  { genre: "Animation" },
+  { genre: "Sci-Fi" },
+  { genre: "Sport" },
+  { genre: "Action" },
+  { genre: "Thriller" },
+  { genre: "Mystery" },
+  { genre: "Western" },
+  { genre: "Romance" },
+  { genre: "Biography" },
+  { genre: "Horror" },
+  { genre: "War" },
+  { genre: "Musical" },
+  { genre: "History" },
+  { genre: "Music" },
+  { genre: "Documentary" },
+  { genre: "Short" },
+  { genre: "Talk-Show" },
+  { genre: "Game-Show" },
+  { genre: "Reality-TV" },
+  { genre: "News" },
+  { genre: "Adult" },
 ];
 
 const MIN = 0;
@@ -53,6 +53,7 @@ type SideMenuProps = {
   backgroundColor?: string;
   loading: boolean;
   error: string | null;
+  onApplyFilters: (newFilters: Filters) => void;
 };
 
 const SideMenu: React.FC<SideMenuProps> = ({
@@ -60,8 +61,8 @@ const SideMenu: React.FC<SideMenuProps> = ({
   backgroundColor = "#a3a3a3",
   loading,
   error,
+  onApplyFilters,
 }) => {
-
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [ratingValues, setRatingValues] = useState<number[]>([MIN, MAX]);
@@ -91,9 +92,9 @@ const SideMenu: React.FC<SideMenuProps> = ({
         max: ratingValues[1],
       },
     };
-  
+
     console.log("Applying filters:", filters);
-    // TODO: apply filters
+    onApplyFilters(filters);
   };
 
   return (

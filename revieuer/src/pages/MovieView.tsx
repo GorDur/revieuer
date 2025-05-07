@@ -2,27 +2,42 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useMovieSearch } from "../hooks/useMovieSearch";
 import { useStartMovies } from "../hooks/useStartMovies";
+import { useApplyFilters } from "../hooks/useApplyFilters";
 import SideMenu from "../components/SideMenu";
 import MoviePage from "../components/MoviePage";
 import MovieList from "../components/MovieList";
+import { Filters } from "../components/SideMenu";
 
 const MovieView: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
   const { searchMovies, results, loading, error } = useMovieSearch();
-  const { startResults, startMovies, startLoading, startError } = useStartMovies();
+  const { startResults, startMovies, startLoading, startError } =
+    useStartMovies();
 
   const [hasSearched, setHasSearched] = useState(false);
+  const [filters, setFilters] = useState<Filters>({
+    genres: [],
+    ratingRange: { min: 0, max: 10 },
+  });
+
+  const { movies: filteredMovies, loading: filtering } = useApplyFilters(
+    filters,
+    hasSearched ? results : startResults
+  );
 
   useEffect(() => {
     startMovies();
   }, []);
 
-
   const handleSearch = async (...args: any[]) => {
     setHasSearched(true);
     await searchMovies(...args);
     navigate("/");
+  };
+
+  const handleApplyFilters = (newFilters: Filters) => {
+    setFilters(newFilters);
   };
 
   return (
@@ -31,9 +46,16 @@ const MovieView: React.FC = () => {
         onSearch={handleSearch}
         loading={!hasSearched ? loading : startLoading}
         error={!hasSearched ? error : startError}
+        onApplyFilters={handleApplyFilters} // <-- Added this to trigger filtering
       />
       <div className="flex-1 p-4">
-        {id ? <MoviePage /> : <MovieList results={hasSearched ? results : startResults} />}
+        {id ? (
+          <MoviePage />
+        ) : filtering ? (
+          <p>Filtering movies...</p>
+        ) : (
+          <MovieList results={filteredMovies} />
+        )}
       </div>
     </div>
   );

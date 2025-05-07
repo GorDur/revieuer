@@ -43,9 +43,8 @@ export function useMovieSearch() {
       const exactWordRE = new RegExp(`\\b${escapedQuery}\\b`, "i");
 
       const filtered = data
-      .filter((item) => exactWordRE.test(item.title))
-      .slice(0, 30);
-
+        .filter((item) => exactWordRE.test(item.title))
+        .slice(0, 30);
 
       setResults(filtered);
       console.log("Search results:", filtered);

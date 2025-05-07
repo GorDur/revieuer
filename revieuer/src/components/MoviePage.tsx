@@ -32,8 +32,7 @@ const MoviePage: React.FC = () => {
         alt={result.title}
         className="w-full max-w-sm mb-4"
       />
-      <p className="text-gray-700">{result.plot}</p>
-      {/* Add more fields as desired */}
+      <p className="text-gray-100">{result.description}</p>
     </div>
   );
 };
