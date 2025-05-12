@@ -2,19 +2,14 @@
 
 Backend:
 - Users
-	- user_id: email
-	- name: text
+	- user_id: id
+		- name: text
+		- email: text
 - Movies
 	- id: from imdb database api
 	- Reviews
 		- user: id
-		- rating: number
-		- content: text
-- Conversations
-	- conversation_id: id
-		- participant_ids: sender_id, receiver1_id, ...
-		- last_updated: time
-		- messages
-			- sender_id: id
-			- content: text
-			- timestamp: time
+		- review: text
+		- votes
+			- total: number
+			- list of voted users (id): list/array
