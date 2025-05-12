@@ -7,6 +7,11 @@ export interface Movie {
   image_url?: string;
   plot: string;
   year: number;
+  description: string;
+  release: string;
+  trailer: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  gen: any[];
 }
 
 export function useFindById() {
@@ -29,11 +34,13 @@ export function useFindById() {
     setError(null);
 
     try {
-      const url = `https://moviesminidatabase.p.rapidapi.com/movie/id/${encodeURIComponent(ID)}/`;
+      const url = `https://moviesminidatabase.p.rapidapi.com/movie/id/${encodeURIComponent(
+        ID
+      )}/`;
       const response = await fetch(url, options);
-      const result = await response.json();
-      setResult(result?.results ?? null);
-      console.log("Search result:", result?.results);
+      const result1 = await response.json();
+      setResult(result1?.results ?? null);
+      return result1.results;
     } catch (err) {
       setError("Failed to fetch movie");
       console.error(err);

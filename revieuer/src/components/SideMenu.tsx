@@ -5,11 +5,10 @@ import ApplyAllFiltersButton from "./ApplyAllFiltersButton";
 import Search from "./Search";
 
 type Genre = {
-  id: string;
-  name: string;
+  genre: string;
 };
 
-type Filters = {
+export type Filters = {
   genres: string[];
   ratingRange: {
     min: number;
@@ -18,61 +17,59 @@ type Filters = {
 };
 
 const genres: Genre[] = [
-  { id: "action", name: "Action" },
-  { id: "adventure", name: "Adventure" },
-  { id: "animation", name: "Animation" },
-  { id: "biography", name: "Biography" },
-  { id: "comedy", name: "Comedy" },
-  { id: "crime", name: "Crime" },
-  { id: "documentary", name: "Documentary" },
-  { id: "drama", name: "Drama" },
-  { id: "family", name: "Family" },
-  { id: "fantasy", name: "Fantasy" },
-  { id: "film-noir", name: "Film-noir" },
-  { id: "game-show", name: "Game-show" },
-  { id: "history", name: "History" },
-  { id: "horror", name: "Horror" },
-  { id: "music", name: "Music" },
-  { id: "musical", name: "Musical" },
-  { id: "mystery", name: "Mystery" },
-  { id: "news", name: "News" },
-  { id: "reality-tv", name: "Reality-TV" },
-  { id: "romance", name: "Romance" },
-  { id: "sci-fi", name: "Sci-Fi" },
-  { id: "short", name: "Short" },
-  { id: "sport", name: "Sport" },
-  { id: "talk-show", name: "Talk-Show" },
-  { id: "thriller", name: "Thriller" },
-  { id: "war", name: "War" },
-  { id: "western", name: "Western" },
+  { genre: "Adventure" },
+  { genre: "Family" },
+  { genre: "Fantasy" },
+  { genre: "Crime" },
+  { genre: "Drama" },
+  { genre: "Comedy" },
+  { genre: "Animation" },
+  { genre: "Sci-Fi" },
+  { genre: "Sport" },
+  { genre: "Action" },
+  { genre: "Thriller" },
+  { genre: "Mystery" },
+  { genre: "Western" },
+  { genre: "Romance" },
+  { genre: "Biography" },
+  { genre: "Horror" },
+  { genre: "War" },
+  { genre: "Musical" },
+  { genre: "History" },
+  { genre: "Music" },
+  { genre: "Documentary" },
+  { genre: "Short" },
+  { genre: "Talk-Show" },
+  { genre: "Game-Show" },
+  { genre: "Reality-TV" },
+  { genre: "News" },
+  { genre: "Adult" },
 ];
 
 const MIN = 0;
 const MAX = 10;
 type SideMenuProps = {
-  searchMovies: (query: string) => void;
+  onSearch: (query: string) => Promise<void>;
   backgroundColor?: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  results: any[]; // can refine later
   loading: boolean;
   error: string | null;
+  onApplyFilters: (newFilters: Filters) => void;
 };
 
 const SideMenu: React.FC<SideMenuProps> = ({
-  searchMovies,
+  onSearch, // include this in destructuring
   backgroundColor = "#a3a3a3",
-  results,
   loading,
   error,
+  onApplyFilters,
 }) => {
-  // Keep local UI state
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [ratingValues, setRatingValues] = useState<number[]>([MIN, MAX]);
 
   const handleSearch = () => {
     if (searchQuery.trim() !== "") {
-      searchMovies(searchQuery); // directly call this
+      onSearch(searchQuery);
     }
   };
 
@@ -96,12 +93,8 @@ const SideMenu: React.FC<SideMenuProps> = ({
       },
     };
 
-    console.log("Applying search for:", searchQuery);
     console.log("Applying filters:", filters);
-
-    console.log(results);
-
-    // apply filters to results
+    onApplyFilters(filters);
   };
 
   return (
@@ -133,10 +126,10 @@ const SideMenu: React.FC<SideMenuProps> = ({
         <div className="flex flex-wrap gap-2">
           {genres.map((genre) => (
             <GenreButton
-              key={genre.id}
-              name={genre.name}
-              selected={selectedGenres.includes(genre.id)}
-              onClick={() => handleGenreToggle(genre.id)}
+              key={genre.genre}
+              name={genre.genre}
+              selected={selectedGenres.includes(genre.genre)}
+              onClick={() => handleGenreToggle(genre.genre)}
             />
           ))}
         </div>

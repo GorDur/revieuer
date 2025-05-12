@@ -1,29 +1,12 @@
 import { useState } from "react";
 
-export interface TitleText {
-  text: string;
-  isOriginalTitle: boolean;
-}
-
-export interface PrimaryImage {
-  url: string;
-}
-
-export interface Entity {
-  primaryImage?: PrimaryImage;
-  titleText: TitleText;
-}
-
-export interface Node {
-  entity: Entity;
-}
-
-export interface Edge {
-  node: Node;
+export interface FilterResult {
+  imdb_id: string;
+  title: string;
 }
 
 export function useFilterMovies() {
-  const [results, setResults] = useState<Edge[]>([]);
+  const [results, setResults] = useState<FilterResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<null | string>(null);
 
