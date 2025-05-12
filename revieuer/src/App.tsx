@@ -23,15 +23,9 @@ export default function App() {
       </div>
 
       <Routes>
-        {/* public routes */}
         <Route path="/" element={<MovieView />} />
-        {/* <Route path="/other"  element={<OtherPublicPage />} /> */}
-
-        {/* auth */}
+        <Route path="/:id" element={<MovieView />} />
         <Route path="/auth" element={<AuthPage />} />
-
-        {/* catch-all */}
-        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
   );

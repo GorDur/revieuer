@@ -57,10 +57,10 @@ const MoviePage: React.FC = () => {
             Watch Trailer
           </button>
         </div>
-        <div className="w-full">
-          <WriteReview />
-          <ReviewList />
-        </div>
+      </div>
+      <div className="w-full">
+        <WriteReview />
+        <ReviewList />
       </div>
     </div>
   );
