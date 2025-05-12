@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+// import { NavLink, useNavigate } from 'react-router-dom';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth } from './firebase';
 
-export default function Login() {
-  const navigate = useNavigate();
+// export default function Login() {
+  type Props = { onSuccess?: () => void };
+  const Login: React.FC<Props> = ({ onSuccess }) => {
+
+  // const navigate = useNavigate();
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
   const [error,    setError]    = useState<string | null>(null);
@@ -14,7 +17,8 @@ export default function Login() {
     try {
       const cred = await signInWithEmailAndPassword(auth, email, password);
       console.log('Logged in:', cred.user.uid);
-      navigate('/home');
+      // navigate('/home');
+      onSuccess?.();
     } catch (err: any) {
       setError(err.message);
     }
@@ -35,7 +39,8 @@ export default function Login() {
         placeholder="Password" required 
       />
       <button type="submit">Log In</button>
-      <p>No account? <NavLink to="/signup">Sign up</NavLink></p>
     </form>
   );
 }
+
+export default Login;

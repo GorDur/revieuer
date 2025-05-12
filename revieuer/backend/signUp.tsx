@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
 import { auth } from './firebase';
 
-export default function Signup() {
-  const navigate = useNavigate();
+type Props = { onSuccess?: () => void };
+const Signup: React.FC<Props> = ({ onSuccess }) => {
+  // const navigate = useNavigate();
   const [email,    setEmail]    = useState('');
   const [password, setPassword] = useState('');
   const [error,    setError]    = useState<string | null>(null);
@@ -14,7 +14,8 @@ export default function Signup() {
     try {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       console.log('Signed up:', cred.user.uid);
-      navigate('/login');
+      // navigate('/login');
+      onSuccess?.();
     } catch (err: any) {
       setError(err.message);
     }
@@ -37,7 +38,8 @@ export default function Signup() {
         placeholder="Password" required 
       />
       <button type="submit">Sign Up</button>
-      <p>Have an account? <NavLink to="/login">Log in</NavLink></p>
     </form>
   );
 }
+
+export default Signup;
