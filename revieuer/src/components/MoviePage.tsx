@@ -28,7 +28,7 @@ const MoviePage: React.FC = () => {
         ← Back
       </button>
 
-      <div className="bg-gray-800 p-6 rounded-xl shadow-md max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="bg-gray-800 max-w-4xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
         <img
           src={result.image_url}
           alt={result.title}
@@ -53,12 +53,17 @@ const MoviePage: React.FC = () => {
               </div>
             )}
           </div>
-          <button className="px-4 py-2 mt-auto bg-blue-600 hover:bg-blue-500 text-white rounded transition duration-300">
+          <button
+            onClick={() =>
+              result.trailer && window.open(result.trailer, "_blank")
+            }
+            className="px-4 py-2 mt-auto bg-blue-600 hover:bg-blue-500 text-white rounded transition duration-300"
+          >
             Watch Trailer
           </button>
         </div>
       </div>
-      <div className="w-full">
+      <div className="bg-gray-800">
         <WriteReview />
         <ReviewList />
       </div>

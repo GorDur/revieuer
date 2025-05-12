@@ -25,22 +25,24 @@ const WriteReview: React.FC = () => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2">
-      <textarea
-        name="review"
-        id="review"
-        placeholder="Write your review here..."
-        value={reviewText}
-        onChange={(e) => setReviewText(e.target.value)}
-        className="w-full p-2 border rounded-md"
-        rows={5}
-      />
-      <button
-        type="submit"
-        className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
-      >
-        Submit Review
-      </button>
+    <form onSubmit={handleSubmit} className="space-y-2 space-x-2">
+      <div className="p-6">
+        <textarea
+          name="review"
+          id="review"
+          placeholder="Write your review here..."
+          value={reviewText}
+          onChange={(e) => setReviewText(e.target.value)}
+          className="w-full p-2 border-none rounded-md"
+          rows={5}
+        />
+        <button
+          type="submit"
+          className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+        >
+          Submit Review
+        </button>
+      </div>
     </form>
   );
 };

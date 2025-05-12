@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { getReviews } from "../../backend/db_services";
+import { getReviews, voteOnReview } from "../../backend/db_services";
 
 const ReviewList: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
@@ -13,7 +13,7 @@ const ReviewList: React.FC = () => {
   }, [id]);
 
   return (
-    <div>
+    <div className="p-6">
       <h2>Reviews</h2>
       {reviews.length > 0 ? (
         reviews.map((review, index) => (

@@ -1,8 +1,8 @@
 // src/pages/AuthPage.tsx
-import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import Login                from '../../backend/signIn';
-import Signup               from '../../backend/signUp';
+import { useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import Login from "../../backend/signIn";
+import Signup from "../../backend/signUp";
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
@@ -10,7 +10,7 @@ export default function AuthPage() {
   // grab where we came from (default to “/”)
   const location = useLocation();
   const navigate = useNavigate();
-  const from = (location.state as any)?.from || '/';
+  const from = (location.state as any)?.from || "/";
 
   // callback to hand down to your forms
   const handleSuccess = () => {
@@ -18,18 +18,18 @@ export default function AuthPage() {
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: 'auto', padding: 20 }}>
-      <h1 style={{ textAlign: 'center' }}>
-        {isLogin ? 'Log In' : 'Sign Up'}
-      </h1>
+    <div style={{ maxWidth: 400, margin: "auto", padding: 20 }}>
+      <h1 style={{ textAlign: "center" }}>{isLogin ? "Log In" : "Sign Up"}</h1>
 
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
+      <div
+        style={{ display: "flex", justifyContent: "center", marginBottom: 16 }}
+      >
         <button
           onClick={() => setIsLogin(true)}
           style={{
             flex: 1,
             padding: 8,
-            fontWeight: isLogin ? 'bold' : 'normal',
+            fontWeight: isLogin ? "bold" : "normal",
           }}
         >
           Log In
@@ -39,7 +39,7 @@ export default function AuthPage() {
           style={{
             flex: 1,
             padding: 8,
-            fontWeight: !isLogin ? 'bold' : 'normal',
+            fontWeight: !isLogin ? "bold" : "normal",
           }}
         >
           Sign Up
@@ -47,12 +47,11 @@ export default function AuthPage() {
       </div>
 
       {/* Render the appropriate form: */}
-      {isLogin
-        ? <Login  onSuccess={handleSuccess} />
-        : <Signup onSuccess={handleSuccess} />
-      }
-
-      
+      {isLogin ? (
+        <Login onSuccess={handleSuccess} />
+      ) : (
+        <Signup onSuccess={handleSuccess} />
+      )}
     </div>
   );
 }

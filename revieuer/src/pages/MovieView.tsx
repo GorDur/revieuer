@@ -41,7 +41,7 @@ const MovieView: React.FC = () => {
   };
 
   return (
-    <div className="flex">
+    <div className="flex w-screen bg-gray-800">
       <SideMenu
         onSearch={handleSearch}
         loading={!hasSearched ? loading : startLoading}
