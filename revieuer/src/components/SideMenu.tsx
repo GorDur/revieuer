@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from "react";
 import { Range } from "react-range";
 import GenreButton from "./GenreButton";
-import ApplyAllFiltersButton from "./ApplyAllFiltersButton";
+import StyledButton from "./StyledButton";
 import Search from "./Search";
 
 type Genre = {
@@ -48,12 +48,14 @@ const genres: Genre[] = [
 
 const MIN = 0;
 const MAX = 10;
+
 type SideMenuProps = {
   onSearch: (query: string) => Promise<void>;
   backgroundColor?: string;
   loading: boolean;
   error: string | null;
   onApplyFilters: (newFilters: Filters) => void;
+  onResetMovies: () => void;
 };
 
 const SideMenu: React.FC<SideMenuProps> = ({
@@ -62,6 +64,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
   loading,
   error,
   onApplyFilters,
+  onResetMovies,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
@@ -116,11 +119,22 @@ const SideMenu: React.FC<SideMenuProps> = ({
     }
   };
 
+  const handleReset = () => {
+    setSearchQuery("");
+    setSelectedGenres([]);
+    setRatingValues([MIN, MAX]);
+    onResetMovies(); // Call the parent function to reset the movies
+  };
+
   return (
     <aside
       className="w-64 min-h-screen max-w-full p-4 h-full"
       style={{ backgroundColor }}
     >
+      <div className="mt-2 pb-5">
+        <StyledButton name="Show Start Movies" onClick={handleReset} />
+      </div>
+
       <div>
         <Search
           value={searchQuery}
@@ -191,7 +205,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
 
       <div className="mt-6">
         <h3 className="font-semibold mb-2">Apply filters</h3>
-        <ApplyAllFiltersButton name="Apply" onClick={handleApplyFilters} />
+        <StyledButton name="Apply" onClick={handleApplyFilters} />
       </div>
     </aside>
   );

@@ -46,6 +46,7 @@ const MoviePage: React.FC = () => {
             <h1 className="text-3xl font-bold text-white mb-2">
               {result.title}
             </h1>
+            <p>{result.year}</p>
             <p className="text-gray-400 mb-4">{result.description}</p>
             {result.gen?.length > 0 && (
               <div className="flex gap-2 mb-4 flex-wrap">

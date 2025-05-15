@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 
-type ApplyAllFiltersButtonProps = {
+type StyledButtonProps = {
   name: string;
   onClick: () => void;
 };
@@ -20,11 +20,8 @@ const Button = styled.button`
   }
 `;
 
-const ApplyAllFiltersButton: React.FC<ApplyAllFiltersButtonProps> = ({
-  name,
-  onClick,
-}) => {
+const StyledButton: React.FC<StyledButtonProps> = ({ name, onClick }) => {
   return <Button onClick={onClick}>{name}</Button>;
 };
 
-export default ApplyAllFiltersButton;
+export default StyledButton;

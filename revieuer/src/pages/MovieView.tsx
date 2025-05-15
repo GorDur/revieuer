@@ -48,13 +48,22 @@ const MovieView: React.FC = () => {
     setFilters(newFilters);
   };
 
+  const handleResetFilters = () => {
+    setHasSearched(false);
+    setFilters({
+      genres: [],
+      ratingRange: { min: 0, max: 10 },
+    });
+  };
+
   return (
     <div className="flex w-screen bg-gray-800">
       <SideMenu
         onSearch={handleSearch}
         loading={!hasSearched ? loading : startLoading}
         error={!hasSearched ? error : startError}
-        onApplyFilters={handleApplyFilters} // <-- Added this to trigger filtering
+        onApplyFilters={handleApplyFilters}
+        onResetMovies={handleResetFilters}
       />
       <div className="flex-1 p-4">
         {id ? (
