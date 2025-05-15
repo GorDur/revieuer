@@ -11,7 +11,14 @@ const MoviePage: React.FC = () => {
 
   useEffect(() => {
     if (id) {
-      findById(id);
+      const cachedMovie = sessionStorage.getItem(`movie_${id}`);
+      if (cachedMovie) {
+        findById(id, JSON.parse(cachedMovie));
+      } else {
+        findById(id).then((data) => {
+          sessionStorage.setItem(`movie_${id}`, JSON.stringify(data));
+        });
+      }
     }
   }, [id]);
 

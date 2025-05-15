@@ -12,6 +12,12 @@ export function useStartMovies() {
   const [startError, setError] = useState<null | string>(null);
 
   const startMovies = async () => {
+    const startResults = localStorage.getItem("startResults");
+    if (startResults) {
+      setResults(JSON.parse(startResults));
+      return;
+    }
+
     const options = {
       method: "GET",
       headers: {
@@ -29,6 +35,7 @@ export function useStartMovies() {
       const result = await response.json();
       const data = (result?.results || []).slice(0, 30);
       setResults(data);
+      localStorage.setItem("startResults", JSON.stringify(data));
       console.log("Search results:", data);
     } catch (err) {
       setError("Failed to fetch movies");

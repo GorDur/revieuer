@@ -19,9 +19,24 @@ export function useFindById() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<null | string>(null);
 
-  const findById = async (ID: string) => {
+  const findById = async (ID: string, data?: Movie) => {
     if (!ID) return;
 
+    // If data is already passed (from cache), use it
+    if (data) {
+      setResult(data);
+      return data;
+    }
+
+    // Check session storage before making a request
+    const cachedMovie = sessionStorage.getItem(`movie_${ID}`);
+    if (cachedMovie) {
+      const parsedData = JSON.parse(cachedMovie);
+      setResult(parsedData);
+      return parsedData;
+    }
+
+    // If not cached, fetch from API
     const options = {
       method: "GET",
       headers: {
@@ -39,8 +54,15 @@ export function useFindById() {
       )}/`;
       const response = await fetch(url, options);
       const result1 = await response.json();
-      setResult(result1?.results ?? null);
-      return result1.results;
+      const movieData = result1?.results ?? null;
+      setResult(movieData);
+
+      // Store in cache for future use
+      if (movieData) {
+        sessionStorage.setItem(`movie_${ID}`, JSON.stringify(movieData));
+      }
+
+      return movieData;
     } catch (err) {
       setError("Failed to fetch movie");
       console.error(err);

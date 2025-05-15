@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, memo } from "react";
 import { useFindById } from "../hooks/useFindById";
 import { Link } from "react-router-dom";
 import {
@@ -12,7 +12,7 @@ interface MovieThumbnailProps {
   title: string;
 }
 
-const MovieThumbnail: React.FC<MovieThumbnailProps> = ({ id, title }) => {
+const MovieThumbnail: React.FC<MovieThumbnailProps> = memo(({ id, title }) => {
   const { result, findById, loading, error } = useFindById();
 
   useEffect(() => {
@@ -25,7 +25,7 @@ const MovieThumbnail: React.FC<MovieThumbnailProps> = ({ id, title }) => {
   return (
     <Link to={`/${id}`}>
       <div
-        className="rounded-xl overflow-hidden shadow-md bg-white hover:scale-105 transition"
+        className="rounded-xl overflow-hidden shadow-md bg-white hover:border border-gray-100 transition"
         style={{ width: THUMBNAIL_WIDTH, height: THUMBNAIL_HEIGHT }}
       >
         <img
@@ -41,13 +41,14 @@ const MovieThumbnail: React.FC<MovieThumbnailProps> = ({ id, title }) => {
           {loading && <p className="text-sm text-gray-500">Loading...</p>}
           {error && <p className="text-sm text-red-500">Error</p>}
           {result && !loading && (
-            <p className="text-sm text-gray-700">IMDb rating: {result.rating} ⭐ </p>
+            <p className="text-sm text-gray-700">
+              IMDb rating: {result.rating} ⭐{" "}
+            </p>
           )}
         </div>
       </div>
     </Link>
-    
   );
-};
+});
 
 export default MovieThumbnail;

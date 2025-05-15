@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useMovieSearch } from "../hooks/useMovieSearch";
 import { useStartMovies } from "../hooks/useStartMovies";
 import { useApplyFilters } from "../hooks/useApplyFilters";
@@ -26,15 +26,23 @@ const MovieView: React.FC = () => {
     hasSearched ? results : startResults
   );
 
+  const isFirstLoad = useRef(true);
+
   useEffect(() => {
-    startMovies();
+    if (isFirstLoad.current) {
+      startMovies();
+      isFirstLoad.current = false;
+    }
   }, []);
 
-  const handleSearch = async (...args: any[]) => {
-    setHasSearched(true);
-    await searchMovies(...args);
-    navigate("/");
-  };
+  const handleSearch = useCallback(
+    async (...args: any[]) => {
+      setHasSearched(true);
+      await searchMovies(...args);
+      navigate("/");
+    },
+    [navigate, searchMovies]
+  );
 
   const handleApplyFilters = (newFilters: Filters) => {
     setFilters(newFilters);

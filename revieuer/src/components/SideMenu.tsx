@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Range } from "react-range";
 import GenreButton from "./GenreButton";
 import ApplyAllFiltersButton from "./ApplyAllFiltersButton";
@@ -73,16 +73,28 @@ const SideMenu: React.FC<SideMenuProps> = ({
     }
   };
 
-  const handleGenreToggle = (genreId: string) => {
-    const updatedGenres = selectedGenres.includes(genreId)
-      ? selectedGenres.filter((id) => id !== genreId)
-      : [...selectedGenres, genreId];
-    setSelectedGenres(updatedGenres);
+  const debounce = (func, delay) => {
+    let timeout;
+    return (...args) => {
+      clearTimeout(timeout);
+      timeout = setTimeout(() => func(...args), delay);
+    };
   };
+
+  const debouncedSearch = debounce(handleSearch, 300);
+
+  const handleGenreToggle = useCallback((genreId: string) => {
+    setSelectedGenres((prev) =>
+      prev.includes(genreId)
+        ? prev.filter((id) => id !== genreId)
+        : [...prev, genreId]
+    );
+  }, []);
 
   const handleRatingChange = (values: number[]) => {
     setRatingValues(values);
   };
+  const debouncedRatingChange = debounce(handleRatingChange, 200);
 
   const handleApplyFilters = () => {
     const filters: Filters = {
@@ -94,7 +106,14 @@ const SideMenu: React.FC<SideMenuProps> = ({
     };
 
     console.log("Applying filters:", filters);
-    onApplyFilters(filters);
+
+    if (
+      JSON.stringify(filters.genres) !== JSON.stringify(selectedGenres) ||
+      filters.ratingRange.min !== ratingValues[0] ||
+      filters.ratingRange.max !== ratingValues[1]
+    ) {
+      onApplyFilters(filters);
+    }
   };
 
   return (
@@ -102,19 +121,11 @@ const SideMenu: React.FC<SideMenuProps> = ({
       className="w-64 min-h-screen max-w-full p-4 h-full"
       style={{ backgroundColor }}
     >
-      <div className="logo-full">
-        <img
-          src="/logo-full.svg"
-          alt="Revieuer"
-          className="w-full h-auto object-contain"
-        />
-      </div>
-
       <div>
         <Search
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          onEnter={handleSearch}
+          onEnter={debouncedSearch}
         />
 
         {loading && <p>Loading...</p>}
@@ -146,7 +157,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
             min={MIN}
             max={MAX}
             values={ratingValues}
-            onChange={handleRatingChange}
+            onChange={debouncedRatingChange}
             renderTrack={({ props, children }) => (
               <div
                 {...props}
