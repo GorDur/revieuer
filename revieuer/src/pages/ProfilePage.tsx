@@ -25,11 +25,12 @@ export default function ProfilePage() {
   if (!user || !profile) return <div>Loading profile…</div>;
 
   return (
-    <div style={{ maxWidth: 600, margin: 'auto', padding: 20 }}>
-      <h1>Your Profile</h1>
-      <p><strong>Name: </strong>{profile.username}</p>
-      <p><strong>Email:</strong> {profile.email}</p>
-      <button onClick={() => navigate('/')}>Back to Home</button>
+    <div className="flex justify-center items-center w-screen h-screen bg-gray">
+      <div className="w-full max-w-4xl bg-[#008001] p-10 rounded-2xl shadow-lg">
+        <h1 className="text-3xl font-bold mb-8 text-center">Your Profile</h1>
+        <p><strong>Name: </strong>{profile.username}</p>
+        <p><strong>Email:</strong> {profile.email}</p>
+      </div>
     </div>
   );
 }

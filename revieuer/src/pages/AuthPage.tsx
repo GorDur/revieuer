@@ -18,41 +18,44 @@ export default function AuthPage() {
   };
 
   return (
-    <div style={{ maxWidth: 400, margin: 'auto', padding: 20 }}>
-      <h1 style={{ textAlign: 'center' }}>
-        {isLogin ? 'Log In' : 'Sign Up'}
-      </h1>
+    <div className="flex justify-center items-center w-screen h-screen bg-gray-1000">
+      <div className="w-full max-w-md bg-black rounded-xl shadow-lg p-6 min-h-[500px] overflow-hidden">
 
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 16 }}>
-        <button
-          onClick={() => setIsLogin(true)}
-          style={{
-            flex: 1,
-            padding: 8,
-            fontWeight: isLogin ? 'bold' : 'normal',
-          }}
-        >
-          Log In
-        </button>
-        <button
-          onClick={() => setIsLogin(false)}
-          style={{
-            flex: 1,
-            padding: 8,
-            fontWeight: !isLogin ? 'bold' : 'normal',
-          }}
-        >
-          Sign Up
-        </button>
+        
+        <div className="flex mb-6">
+          <button
+            onClick={() => setIsLogin(true)}
+            className={`
+              flex-1 py-2 
+              ${isLogin 
+                ? 'bg-green-600 text-white' 
+                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'} 
+              rounded-l
+            `}
+          >
+            Log In
+          </button>
+          <button
+            onClick={() => setIsLogin(false)}
+            className={`
+              flex-1 py-2 
+              ${!isLogin 
+                ? 'bg-green-600 text-white' 
+                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'} 
+              rounded-r
+            `}
+          >
+            Sign Up
+          </button>
+        </div>
+
+        <div className="transition-all duration-300 ease-in-out">
+          {isLogin
+            ? <Login onSuccess={handleSuccess} />
+            : <Signup onSuccess={handleSuccess} />
+          }
+        </div>
       </div>
-
-      {/* Render the appropriate form: */}
-      {isLogin
-        ? <Login  onSuccess={handleSuccess} />
-        : <Signup onSuccess={handleSuccess} />
-      }
-
-      
     </div>
   );
 }

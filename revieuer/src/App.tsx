@@ -1,4 +1,4 @@
-import { Routes, Route, Link, Navigate  } from "react-router-dom";
+import { Routes, Route, Link, Navigate, useLocation, useNavigate  } from "react-router-dom";
 import { useAuth } from "../backend/authContext.tsx";
 
 import AuthPage from "./pages/AuthPage";
@@ -8,6 +8,8 @@ import MovieView from "./pages/MovieView.tsx"; // your protected home page
 
 export default function App() {
   const { user, loading } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
   if (loading) return <div>Loading…</div>;
 
   return (
@@ -17,12 +19,28 @@ export default function App() {
         {user ? 
             (
              <>
-               <Link to="/profile">
-                 <button style={{ marginRight: 8 }}>Profile</button>
-               </Link>
+               {location.pathname === "/profile" ? (
+              <button onClick={() => navigate('/')} style={{ marginRight: 8 }}>
+                Home
+              </button>
+            ) : (
+              <Link to="/profile">
+                <button style={{ marginRight: 8 }}>Profile</button>
+              </Link>
+            )}
                <LogoutButton />
              </>
-            ) : <Link to="/auth"><button>Log In / Sign Up</button></Link>
+            ) : (
+            location.pathname === "/auth" ? (
+              <button onClick={() => navigate('/')} style={{ marginRight: 8 }}>
+                Home
+              </button>
+            ) : (
+              <Link to="/auth">
+                <button>Log In / Sign Up</button>
+              </Link>
+            )
+          )
         }
       </div>
 

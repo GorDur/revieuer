@@ -25,20 +25,39 @@ import { auth } from './firebase';
   };
 
   return (
-    <form onSubmit={onLogin}>
-      <h1>Login</h1>
-      {error && <p className="error">{error}</p>}
-      <input 
-        type="email" 
-        onChange={e => setEmail(e.target.value)} 
-        placeholder="Email" required 
-      />
-      <input 
-        type="password" 
-        onChange={e => setPassword(e.target.value)} 
-        placeholder="Password" required 
-      />
-      <button type="submit">Log In</button>
+    <form onSubmit={onLogin} className="space-y-4"> 
+    {/* måste fixa bättre felmeddelanden för user. ska fxa det även i sign up */}
+        {/* {error && <p className="error">{error}</p>} */} 
+        {/* Email Field */}
+        <div className="flex flex-col">
+          <label className="text-white mb-2">Email</label>
+          <input
+            className="p-2 rounded"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+        {/* Password Field */}
+        <div className="flex flex-col">
+          <label className="text-white mb-2">Password</label>
+          <input
+            className="p-2 rounded"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+        <button
+          type="submit"
+          className="mt-auto w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
+        >
+          Log In
+        </button>
     </form>
   );
 }
