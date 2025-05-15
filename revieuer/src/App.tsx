@@ -1,8 +1,9 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route /*Link*/ } from "react-router-dom";
 import { useAuth } from "../backend/authContext.tsx";
 import AuthPage from "./pages/AuthPage";
-import LogoutButton from "../backend/signOut";
+// import LogoutButton from "../backend/signOut";
 import MovieView from "./pages/MovieView.tsx";
+import Header from "./components/Header.tsx";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -10,8 +11,7 @@ export default function App() {
 
   return (
     <div className="w-screenoverflow-hidden">
-      {/* Top‐right control: either Logout or go to Auth */}
-      <div className="absolute top-4 right-4 z-10">
+      {/* <div className="absolute top-4 right-4 z-10">
         {user ? (
           <LogoutButton />
         ) : (
@@ -21,13 +21,15 @@ export default function App() {
             </button>
           </Link>
         )}
-      </div>
-
-      <Routes>
-        <Route path="/" element={<MovieView />} />
-        <Route path="/:id" element={<MovieView />} />
-        <Route path="/auth" element={<AuthPage />} />
-      </Routes>
+      </div> */}
+      <Header />
+      <main className="pt-16">
+        <Routes>
+          <Route path="/" element={<MovieView />} />
+          <Route path="/:id" element={<MovieView />} />
+          <Route path="/auth" element={<AuthPage />} />
+        </Routes>
+      </main>
     </div>
   );
 }
