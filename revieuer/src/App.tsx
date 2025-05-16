@@ -1,9 +1,11 @@
-import { Routes, Route /*Link*/ } from "react-router-dom";
+import { Routes, Route, /*Link*/ 
+Navigate} from "react-router-dom";
 import { useAuth } from "../backend/authContext.tsx";
 import AuthPage from "./pages/AuthPage";
 // import LogoutButton from "../backend/signOut";
 import MovieView from "./pages/MovieView.tsx";
 import Header from "./components/Header.tsx";
+import ProfilePage from "./pages/ProfilePage.tsx";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -28,6 +30,14 @@ export default function App() {
           <Route path="/" element={<MovieView />} />
           <Route path="/:id" element={<MovieView />} />
           <Route path="/auth" element={<AuthPage />} />
+          <Route
+            path="/profile"
+            element={
+              user
+                ? <ProfilePage />
+                : <Navigate to="/auth" replace />
+            }
+          />
         </Routes>
       </main>
     </div>

@@ -16,16 +16,17 @@ const Header: React.FC = () => {
           />
         </div>
       </Link>
-      <div>
-        {user && !loading ? (
-          <LogoutButton />
-        ) : (
-          <Link to="/auth">
-            <button className="p-2 bg-grey-600 text-white rounded">
-              Log In / Sign Up
-            </button>
-          </Link>
-        )}
+      <div style={{ position: "absolute", top: 16, right: 16 }}>
+        {user ? 
+            (
+             <>
+               <Link to="/profile">
+                 <button style={{ marginRight: 8 }}>Profile</button>
+               </Link>
+               <LogoutButton />
+             </>
+            ) : <Link to="/auth"><button>Log In / Sign Up</button></Link>
+        }
       </div>
     </header>
   );
