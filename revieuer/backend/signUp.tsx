@@ -30,49 +30,72 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
   };
 
   return (
-    <form onSubmit={onSubmit}>
-      <h1>Sign Up</h1>
-      {error && <p className="error">{error}</p>}
-      <label>
-        Full Name
-        <input
-          type="text"
-          value={fullName}
-          onChange={e => setFullName(e.target.value)}
-          placeholder="Your full name"
-          required
-        />
-      </label>
-      <label>
-        Email
-        <input 
-        type="email" 
-        value={email}
-        onChange={e => setEmail(e.target.value)}
-        placeholder="Email" required 
-        />
-      </label>
-      <label>
-        Password
-        <input 
-          type="password" 
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          placeholder="Password" required 
-        />
-      </label>
-      <label>
-        Confirm Password
-        <input 
-          type="password" 
-          value={confirmPassword}
-          onChange={e => setConfirmPassword(e.target.value)}
-          placeholder="Re-enter password" required 
-        />
-      </label>
-      <button type="submit">Sign Up</button>
-    </form>
+    
+      <form onSubmit={onSubmit} className="space-y-4">
+        
+        {/* Full Name Field */}
+        <div className="flex flex-col">
+          <label className="text-white mb-2">Full Name</label>
+          <input
+            className="p-2 rounded"
+            type="text"
+            placeholder="Your full name"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* Email Field */}
+        <div className="flex flex-col">
+          <label className="text-white mb-2">Email</label>
+          <input
+            className="p-2 rounded"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* Password Field */}
+        <div className="flex flex-col">
+          <label className="text-white mb-2">Password</label>
+          <input
+            className="p-2 rounded"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* Confirm Password Field */}
+        <div className="flex flex-col">
+          <label className="text-white mb-2">Confirm Password</label>
+          <input
+            className="p-2 rounded"
+            type="password"
+            placeholder="Re-enter password"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            required
+          />
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          className="mt-auto w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
+        >
+          Sign Up
+        </button>
+      </form>
   );
+
+
 }
 
 export default Signup;
