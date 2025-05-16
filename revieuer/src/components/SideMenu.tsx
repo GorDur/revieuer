@@ -97,7 +97,6 @@ const SideMenu: React.FC<SideMenuProps> = ({
   const handleRatingChange = (values: number[]) => {
     setRatingValues(values);
   };
-  const debouncedRatingChange = debounce(handleRatingChange, 200);
 
   const handleApplyFilters = () => {
     const filters: Filters = {
@@ -171,7 +170,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
             min={MIN}
             max={MAX}
             values={ratingValues}
-            onChange={debouncedRatingChange}
+            onChange={handleRatingChange}
             renderTrack={({ props, children }) => (
               <div
                 {...props}
