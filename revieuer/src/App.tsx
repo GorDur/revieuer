@@ -1,5 +1,4 @@
-import { Routes, Route, /*Link*/ 
-Navigate} from "react-router-dom";
+import { Routes, Route /*Link*/, Navigate } from "react-router-dom";
 import { useAuth } from "../backend/authContext.tsx";
 import AuthPage from "./pages/AuthPage";
 // import LogoutButton from "../backend/signOut";
@@ -13,17 +12,6 @@ export default function App() {
 
   return (
     <div className="w-screenoverflow-hidden">
-      {/* <div className="absolute top-4 right-4 z-10">
-        {user ? (
-          <LogoutButton />
-        ) : (
-          <Link to="/auth">
-            <button className="p-2 bg-blue-500 text-white rounded">
-              Log In / Sign Up
-            </button>
-          </Link>
-        )}
-      </div> */}
       <Header />
       <main className="pt-16">
         <Routes>
@@ -32,11 +20,7 @@ export default function App() {
           <Route path="/auth" element={<AuthPage />} />
           <Route
             path="/profile"
-            element={
-              user
-                ? <ProfilePage />
-                : <Navigate to="/auth" replace />
-            }
+            element={user ? <ProfilePage /> : <Navigate to="/auth" replace />}
           />
         </Routes>
       </main>
