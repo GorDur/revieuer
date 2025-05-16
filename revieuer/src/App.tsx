@@ -8,8 +8,7 @@ import ProfilePage from "./pages/ProfilePage.tsx";
 
 export default function App() {
   const { user, loading } = useAuth();
-  const location = useLocation();
-  const navigate = useNavigate();
+
   if (loading) return <div>Loading…</div>;
 
   return (
