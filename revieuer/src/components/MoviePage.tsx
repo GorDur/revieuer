@@ -27,7 +27,7 @@ const MoviePage: React.FC = () => {
   if (!result) return <p>No movie found</p>;
 
   return (
-    <div className="min-h-screen p-6">
+    <div className="min-h-screen w-full p-6">
       <button
         onClick={() => navigate(-1)}
         className="mb-6 px-4 py-2 text-white bg-green-600 hover:bg-green-500 rounded transition duration-300"
