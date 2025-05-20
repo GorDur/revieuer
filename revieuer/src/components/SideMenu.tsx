@@ -115,15 +115,14 @@ const SideMenu: React.FC<SideMenuProps> = ({
     setSearchQuery("");
     setSelectedGenres([]);
     setRatingValues([MIN, MAX]);
-    onResetMovies(); // Call the parent function to reset the movies
+    onResetMovies();
   };
 
   return (
     <aside
-      className="w-64 h-screen p-4 overflow-y-auto"
+      className="w-64 h-screen p-4 overflow-y-auto bg-gray-500"
       style={{
         height: "calc(100vh - 64px)",
-        backgroundColor: "a3a3a3",
       }}
     >
       <div className="mt-2 pb-5">
