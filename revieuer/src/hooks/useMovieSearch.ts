@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Filters } from "../components/SideMenu";
+import { Movie } from "./useFindById";
+import { getMovieDetailsById } from "./getMovieDetailsById";
 
 export interface SearchResult {
   imdb_id: string;
@@ -10,11 +13,11 @@ interface ApiResponse {
 }
 
 export function useMovieSearch() {
-  const [results, setResults] = useState<SearchResult[]>([]);
+  const [results, setResults] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<null | string>(null);
 
-  const searchMovies = async (searchTerm: string) => {
+  const searchMovies = async (searchTerm: string, filters?: Filters) => {
     if (!searchTerm.trim()) {
       setResults([]);
       return;
@@ -42,12 +45,34 @@ export function useMovieSearch() {
       const escapedQuery = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const exactWordRE = new RegExp(`\\b${escapedQuery}\\b`, "i");
 
-      const filtered = data
+      const matched = data
         .filter((item) => exactWordRE.test(item.title))
-        .slice(0, 30);
+        .slice(0, 100);
 
-      setResults(filtered);
-      console.log("Search results:", filtered);
+      const enrichedResults: Movie[] = [];
+      for (const movie of matched) {
+        try {
+          const details = await getMovieDetailsById(movie.imdb_id);
+          enrichedResults.push({ ...details });
+        } catch (e) {
+          console.warn(`Failed to get details for ${movie.imdb_id}`, e);
+        }
+      }
+
+      const filtered = enrichedResults.filter((movie) => {
+        const genreMatch =
+          !filters?.genres.length ||
+          movie.gen.some((g) => filters.genres.includes(g.genre));
+
+        const ratingMatch =
+          movie.rating >= (filters?.ratingRange.min ?? 0) &&
+          movie.rating <= (filters?.ratingRange.max ?? 10);
+
+        return genreMatch && ratingMatch;
+      });
+
+      setResults(filtered.slice(0, 30));
+      console.log("Filtered and enriched search results:", filtered);
     } catch (err) {
       setError("Failed to fetch movies");
       console.error(err);

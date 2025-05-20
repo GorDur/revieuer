@@ -108,14 +108,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
     };
 
     console.log("Applying filters:", filters);
-
-    if (
-      JSON.stringify(filters.genres) !== JSON.stringify(selectedGenres) ||
-      filters.ratingRange.min !== ratingValues[0] ||
-      filters.ratingRange.max !== ratingValues[1]
-    ) {
-      onApplyFilters(filters);
-    }
+    onApplyFilters(filters);
   };
 
   const handleReset = () => {

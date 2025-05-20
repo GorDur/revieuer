@@ -2,7 +2,6 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMovieSearch } from "../hooks/useMovieSearch";
 import { useStartMovies } from "../hooks/useStartMovies";
-import { useApplyFilters } from "../hooks/useApplyFilters";
 import SideMenu from "../components/SideMenu";
 import MoviePage from "../components/MoviePage";
 import MovieList from "../components/MovieList";
@@ -21,10 +20,9 @@ const MovieView: React.FC = () => {
     ratingRange: { min: 0, max: 10 },
   });
 
-  const { movies: filteredMovies, loading: filtering } = useApplyFilters(
-    filters,
-    hasSearched ? results : startResults
-  );
+  const moviesToShow = hasSearched ? results : startResults;
+
+  const [searchTerm, setSearchTerm] = useState("");
 
   const isFirstLoad = useRef(true);
 
@@ -36,24 +34,27 @@ const MovieView: React.FC = () => {
   }, []);
 
   const handleSearch = useCallback(
-    async (...args: any[]) => {
+    async (query: string) => {
       setHasSearched(true);
-      await searchMovies(...args);
+      setSearchTerm(query);
+      await searchMovies(query);
       navigate("/");
     },
     [navigate, searchMovies]
   );
 
-  const handleApplyFilters = (newFilters: Filters) => {
+  const handleApplyFilters = async (newFilters: Filters) => {
     setFilters(newFilters);
+    console.log("filters:", newFilters);
+    await searchMovies(searchTerm, newFilters);
+    navigate("/");
   };
 
   const handleResetFilters = () => {
     setHasSearched(false);
-    setFilters({
-      genres: [],
-      ratingRange: { min: 0, max: 10 },
-    });
+    setFilters({ genres: [], ratingRange: { min: 0, max: 10 } });
+    setSearchTerm("");
+    startMovies();
   };
 
   return (
@@ -68,10 +69,10 @@ const MovieView: React.FC = () => {
       <div className="flex-1 p-4">
         {id ? (
           <MoviePage />
-        ) : filtering ? (
-          <p>Filtering movies...</p>
+        ) : (hasSearched ? loading : startLoading) ? (
+          <p>Loading movies...</p>
         ) : (
-          <MovieList results={filteredMovies} />
+          <MovieList results={moviesToShow} />
         )}
       </div>
     </div>
