@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
-import { signOut }      from 'firebase/auth';
-import { auth }         from './firebase';
+import { useNavigate } from "react-router-dom";
+import { signOut } from "firebase/auth";
+import { auth } from "./firebase";
 
 export default function LogoutButton() {
   const navigate = useNavigate();
@@ -8,9 +8,9 @@ export default function LogoutButton() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      navigate('/login');
+      //navigate("/auth");
     } catch (err: any) {
-      console.error('Logout error:', err);
+      console.error("Logout error:", err);
     }
   };
 

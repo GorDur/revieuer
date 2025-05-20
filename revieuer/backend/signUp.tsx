@@ -1,16 +1,16 @@
-import React, { useState } from 'react';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import { auth } from './firebase';
-import { writeUserData } from './db_services';
+import React, { useState } from "react";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import { auth } from "./firebase";
+import { writeUserData } from "./db_services";
 
 type Props = { onSuccess?: () => void };
 const Signup: React.FC<Props> = ({ onSuccess }) => {
   // const navigate = useNavigate();
-  const [email,    setEmail]    = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [fullName,        setFullName]        = useState('');
-  const [error,    setError]    = useState<string | null>(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [error, setError] = useState<string | null>(null);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -20,7 +20,7 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
     }
     try {
       const cred = await createUserWithEmailAndPassword(auth, email, password);
-      console.log('Signed up:', cred.user!.uid);
+      console.log("Signed up:", cred.user!.uid);
       await writeUserData(fullName);
       // navigate('/login');
       onSuccess?.();
@@ -30,72 +30,68 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
   };
 
   return (
-    
-      <form onSubmit={onSubmit} className="space-y-4">
-        
-        {/* Full Name Field */}
-        <div className="flex flex-col">
-          <label className="text-white mb-2">Full Name</label>
-          <input
-            className="p-2 rounded"
-            type="text"
-            placeholder="Your full name"
-            value={fullName}
-            onChange={(e) => setFullName(e.target.value)}
-            required
-          />
-        </div>
+    <form onSubmit={onSubmit} className="space-y-4">
+      {/* Full Name Field */}
+      <div className="flex flex-col">
+        <label className="text-white mb-2">Full Name</label>
+        <input
+          className="p-2 rounded"
+          type="text"
+          placeholder="Your full name"
+          value={fullName}
+          onChange={(e) => setFullName(e.target.value)}
+          required
+        />
+      </div>
 
-        {/* Email Field */}
-        <div className="flex flex-col">
-          <label className="text-white mb-2">Email</label>
-          <input
-            className="p-2 rounded"
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
+      {/* Email Field */}
+      <div className="flex flex-col">
+        <label className="text-white mb-2">Email</label>
+        <input
+          className="p-2 rounded"
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+        />
+      </div>
 
-        {/* Password Field */}
-        <div className="flex flex-col">
-          <label className="text-white mb-2">Password</label>
-          <input
-            className="p-2 rounded"
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
+      {/* Password Field */}
+      <div className="flex flex-col">
+        <label className="text-white mb-2">Password</label>
+        <input
+          className="p-2 rounded"
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          required
+        />
+      </div>
 
-        {/* Confirm Password Field */}
-        <div className="flex flex-col">
-          <label className="text-white mb-2">Confirm Password</label>
-          <input
-            className="p-2 rounded"
-            type="password"
-            placeholder="Re-enter password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
-          />
-        </div>
+      {/* Confirm Password Field */}
+      <div className="flex flex-col">
+        <label className="text-white mb-2">Confirm Password</label>
+        <input
+          className="p-2 rounded"
+          type="password"
+          placeholder="Re-enter password"
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          required
+        />
+      </div>
 
-        {/* Submit Button */}
-        <button
-          type="submit"
-          className="mt-auto w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
-        >
-          Sign Up
-        </button>
-      </form>
+      {/* Submit Button */}
+      <button
+        type="submit"
+        className="mt-auto w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
+      >
+        Sign Up
+      </button>
+    </form>
   );
-
-
-}
+};
 
 export default Signup;
