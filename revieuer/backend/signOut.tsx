@@ -8,7 +8,7 @@ export default function LogoutButton() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      navigate('/login');
+      // navigate('/auth');
     } catch (err: any) {
       console.error('Logout error:', err);
     }
