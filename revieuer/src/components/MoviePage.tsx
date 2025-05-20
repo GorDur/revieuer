@@ -48,6 +48,9 @@ const MoviePage: React.FC = () => {
             </h1>
             <p>{result.year}</p>
             <p className="text-gray-400 mb-4">{result.description}</p>
+            <p className="text-gray-400 mb-4">
+              IMDb rating: {result.rating}⭐️
+            </p>
             {result.gen?.length > 0 && (
               <div className="flex gap-2 mb-4 flex-wrap">
                 {result.gen.map((genre) => (
