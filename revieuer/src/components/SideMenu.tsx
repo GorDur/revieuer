@@ -120,8 +120,11 @@ const SideMenu: React.FC<SideMenuProps> = ({
 
   return (
     <aside
-      className="w-64 min-h-screen max-w-full p-4 h-full"
-      style={{ backgroundColor }}
+      className="w-64 h-screen p-4 overflow-y-auto"
+      style={{
+        height: "calc(100vh - 64px)",
+        backgroundColor: "a3a3a3",
+      }}
     >
       <div className="mt-2 pb-5">
         <StyledButton name="Show Start Movies" onClick={handleReset} />

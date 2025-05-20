@@ -58,7 +58,7 @@ const MovieView: React.FC = () => {
   };
 
   return (
-    <div className="flex w-screen bg-gray-800">
+    <div className="flex h-screen w-screen bg-gray-800 overflow-x-hidden">
       <SideMenu
         onSearch={handleSearch}
         loading={!hasSearched ? loading : startLoading}
@@ -66,7 +66,10 @@ const MovieView: React.FC = () => {
         onApplyFilters={handleApplyFilters}
         onResetMovies={handleResetFilters}
       />
-      <div className="flex-1 p-4">
+      <div
+        className="flex h-screen w-full overflow-y-auto p-4"
+        style={{ height: "calc(100vh - 64px)" }}
+      >
         {id ? (
           <MoviePage />
         ) : (hasSearched ? loading : startLoading) ? (
