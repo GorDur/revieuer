@@ -25,13 +25,27 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
       // navigate('/login');
       onSuccess?.();
     } catch (err: any) {
-      setError(err.message);
+      let message = "An error occurred. Please try again.";
+      switch (err.code) {
+        case "auth/email-already-in-use":
+          message = "This email is already in use.";
+          break;
+        case "auth/invalid-email":
+          message = "Invalid email format.";
+          break;
+        case "auth/weak-password":
+          message = "Password should be at least 6 characters.";
+          break;
+        default:
+          message = err.message;
+      }
+      setError(message);
     }
   };
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      {/* Full Name Field */}
+      
       <div className="flex flex-col">
         <label className="text-white mb-2">Full Name</label>
         <input
@@ -90,6 +104,11 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
       >
         Sign Up
       </button>
+      {error && (
+        <div className="bg-red-100 !text-red-600 px-4 py-2 rounded font-medium">
+          {error}
+        </div>
+      )}
     </form>
   );
 };
