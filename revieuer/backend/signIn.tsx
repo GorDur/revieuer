@@ -20,15 +20,26 @@ import { auth } from './firebase';
       // navigate('/home');
       onSuccess?.();
     } catch (err: any) {
-      setError(err.message);
-    }
+      let message = "An error occurred. Please try again.";
+      switch (err.code) {
+        case "auth/invalid-credential":
+        case "auth/user-not-found":
+        case "auth/wrong-password":
+          message = "Incorrect email or password.";
+          break;
+        case "auth/invalid-email":
+          message = "The email address is invalid.";
+          break;
+        default:
+          message = err.message;
+      }
+  setError(message);
+}
   };
 
   return (
     <form onSubmit={onLogin} className="space-y-4"> 
-    {/* måste fixa bättre felmeddelanden för user. ska fxa det även i sign up */}
-        {/* {error && <p className="error">{error}</p>} */} 
-        {/* Email Field */}
+        
         <div className="flex flex-col">
           <label className="text-white mb-2">Email</label>
           <input
@@ -58,6 +69,11 @@ import { auth } from './firebase';
         >
           Log In
         </button>
+        {error && (
+          <div className="bg-red-100 !text-red-600 px-4 py-2 rounded font-medium">
+            {error}
+          </div>
+        )}
     </form>
   );
 }
