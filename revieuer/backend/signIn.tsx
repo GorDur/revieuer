@@ -52,7 +52,7 @@ import { auth } from './firebase';
           />
         </div>
         {/* Password Field */}
-        <div className="flex flex-col">
+        <div className="flex flex-col mb-2">
           <label className="text-white mb-2">Password</label>
           <input
             className="p-2 rounded"
@@ -65,14 +65,14 @@ import { auth } from './firebase';
         </div>
         <button
           type="submit"
-          className="mt-auto w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
+          className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition mb-2"
         >
           Log In
         </button>
         {error && (
-          <div className="bg-red-100 !text-red-600 px-4 py-2 rounded font-medium">
+          <p className="bg-red-600 !text-red-600 px-4 py-2 rounded font-medium">
             {error}
-          </div>
+          </p>
         )}
     </form>
   );

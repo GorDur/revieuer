@@ -85,7 +85,7 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
       </div>
 
       {/* Confirm Password Field */}
-      <div className="flex flex-col">
+      <div className="flex flex-col mb-2  ">
         <label className="text-white mb-2">Confirm Password</label>
         <input
           className="p-2 rounded"
@@ -100,12 +100,12 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
       {/* Submit Button */}
       <button
         type="submit"
-        className="mt-auto w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition"
+        className="w-full py-2 bg-green-600 text-white rounded hover:bg-green-700 transition mb-2"
       >
         Sign Up
       </button>
       {error && (
-        <div className="bg-red-100 !text-red-600 px-4 py-2 rounded font-medium">
+        <div className="bg-red-600 !text-red-600 px-4 py-2 rounded font-medium">
           {error}
         </div>
       )}
