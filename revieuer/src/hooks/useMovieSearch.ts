@@ -49,17 +49,21 @@ export function useMovieSearch() {
         .filter((item) => exactWordRE.test(item.title))
         .slice(0, 100);
 
-      const enrichedResults: Movie[] = [];
-      for (const movie of matched) {
-        try {
-          const details = await getMovieDetailsById(movie.imdb_id);
-          enrichedResults.push({ ...details });
-        } catch (e) {
-          console.warn(`Failed to get details for ${movie.imdb_id}`, e);
-        }
-      }
+      const enrichedResults = await Promise.all(
+        matched.map(async (movie) => {
+          try {
+            const details = await getMovieDetailsById(movie.imdb_id);
+            return details;
+          } catch (e) {
+            console.warn(`Failed to get details for ${movie.imdb_id}`, e);
+            return null;
+          }
+        })
+      );
 
-      const filtered = enrichedResults.filter((movie) => {
+      const filteredResults = enrichedResults.filter(Boolean) as Movie[];
+
+      const filtered = filteredResults.filter((movie) => {
         const genreMatch =
           !filters?.genres.length ||
           movie.gen.some((g) => filters.genres.includes(g.genre));
