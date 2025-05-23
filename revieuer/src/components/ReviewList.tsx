@@ -6,7 +6,6 @@ import { auth } from "../../backend/firebase";
 const ReviewList: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const [reviews, setReviews] = useState<Record<string, any>>({});
-  const currentUid = auth.currentUser?.uid;
 
   useEffect(() => {
     if (id) {
@@ -55,7 +54,7 @@ const ReviewList: React.FC = () => {
                 ) : (
                   <p className="text-xs text-gray-400">Log in to vote</p>
                 )}
-                <span className="ml-4">Votes: {review.votes || 0}</span>
+                <span className="ml-4">Score: {review.votes || 0}</span>
               </div>
 
               {isAuthor && (
