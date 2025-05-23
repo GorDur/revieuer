@@ -6,7 +6,6 @@ import { auth } from "../../backend/firebase";
 const ReviewList: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const [reviews, setReviews] = useState<Record<string, any>>({});
-  const currentUid = auth.currentUser?.uid;
 
   useEffect(() => {
     if (id) {
