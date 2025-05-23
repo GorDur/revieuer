@@ -1,4 +1,12 @@
-import { ref, set, onValue, runTransaction, update } from "firebase/database";
+import {
+  ref,
+  set,
+  onValue,
+  runTransaction,
+  remove,
+  get,
+  update,
+} from "firebase/database";
 import { auth, db } from "./firebase";
 
 // Usage
@@ -14,7 +22,60 @@ export function writeUserData(name: string) {
   set(ref(db, `users/${user.uid}`), {
     email: user.email,
     username: name,
+    favoriteCount: 0,
   });
+}
+
+export async function addToUserFavorites(imdb_id: string): Promise<void> {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Not signed in");
+
+  const favRef = ref(db, `users/${user.uid}/favorites`);
+  const countRef = ref(db, `users/${user.uid}/favoriteCount`);
+
+  const [favSnap, countSnap] = await Promise.all([get(favRef), get(countRef)]);
+  const favorites = favSnap.exists() ? favSnap.val() : {};
+  const favoriteCount = countSnap.exists() ? countSnap.val() : 0;
+
+  if (favorites[imdb_id]) {
+    return; // Already added
+  }
+
+  if (favoriteCount >= 30) {
+    throw new Error("You can only save up to 30 favorites.");
+  }
+
+  // Use update() to write both the new favorite and the count
+  await update(ref(db, `users/${user.uid}`), {
+    [`favorites/${imdb_id}`]: true,
+    favoriteCount: favoriteCount + 1,
+  });
+}
+
+export async function removeFromUserFavorites(imdb_id: string): Promise<void> {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Not signed in");
+
+  const countRef = ref(db, `users/${user.uid}/favoriteCount`);
+  const countSnap = await get(countRef);
+  const favoriteCount = countSnap.exists() ? countSnap.val() : 0;
+
+  await update(ref(db, `users/${user.uid}`), {
+    [`favorites/${imdb_id}`]: null,
+    favoriteCount: Math.max(0, favoriteCount - 1),
+  });
+}
+
+export async function getUserFavorites() {
+  const user = auth.currentUser;
+  if (!user) throw new Error("Not signed in");
+
+  const favRef = ref(db, `users/${user.uid}/favorites`);
+  const snapshot = await get(favRef);
+
+  if (!snapshot.exists()) return [];
+
+  return Object.keys(snapshot.val()); // returns list of imdb_ids
 }
 
 export function addReview(imdb_id: string, reviewText: string) {
