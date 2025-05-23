@@ -84,8 +84,8 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="flex justify-center items-center w-screen h-screen bg-gray">
-      <div className="w-full max-w-2xl bg-[#008001] p-8 rounded-xl shadow">
+    <div className="flex justify-center items-start w-full min-h-screen px-4 overflow-x-hidden mt-6">
+      <div className="w-full max-w-2xl bg-[#008001] p-6 rounded-xl shadow-md overflow-x-hidden">
         {success && <div className="bg-green-100 text-green-700 px-4 py-2 rounded mb-4">{success}</div>}
         {error && <div className="bg-red-100 text-red-700 px-4 py-2 rounded mb-4">{error}</div>}
 

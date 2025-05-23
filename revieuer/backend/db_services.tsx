@@ -30,14 +30,14 @@ export function addReview(imdb_id: string, reviewText: string) {
   });
 }
 
-export function getReviews(imdb_id: string, callback: (data: any[]) => void) {
+export function getReviews(imdb_id: string, callback: (data: Record<string, any>) => void) {
   const reviewsRef = ref(db, `movies/${imdb_id}/reviews/`);
   onValue(reviewsRef, (snap) => {
     const data = snap.val();
-    console.log(data ? data : "No reviews found");
-    callback(data ? Object.values(data) : []);
+    callback(data || {});
   });
 }
+
 
 /**
  * Cast a one-time +1 or -1 vote on a review.

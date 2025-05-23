@@ -29,7 +29,7 @@ export default function ProfilePage() {
   if (!user || !profile) return <div>Loading profile…</div>;
 
   return (
-    <div className="flex justify-center items-center w-screen h-screen bg-gray">
+    <div className="flex justify-center items-center w-full h-full bg-gray">
       <div className="w-full max-w-4xl bg-[#008001] p-10 rounded-2xl shadow-lg">
         <h1 className="text-3xl font-bold mb-8 text-center">Your Profile</h1>
         {photoBase64 && (

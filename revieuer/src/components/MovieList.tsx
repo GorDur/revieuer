@@ -8,8 +8,8 @@ type MovieListProps = {
 
 const MovieList: React.FC<MovieListProps> = ({ results }) => {
   return (
-    <div className="min-h-screen w-full">
-      <div className="p-4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-6 bg-gray-10">
+    <div className="min-h-screen w-full px-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-screen-2xl mx-auto">
         {results.map((movie) => (
           <MovieThumbnail
             key={movie.imdb_id}

@@ -18,7 +18,7 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="flex justify-center items-center w-screen h-screen bg-gray-1000">
+    <div className="flex justify-center items-center w-full h-full bg-gray-1000">
       <div className="w-full max-w-md bg-black rounded-xl shadow-lg p-6 min-h-[500px] overflow-hidden">
 
         

@@ -13,7 +13,7 @@ export default function App() {
   if (loading) return <div>Loading…</div>;
 
   return (
-    <div className="w-screen overflow-hidden">
+    <div className="w-screen overflow-x-hidden">
       <Header />
       <main className="pt-16">
         <Routes>
