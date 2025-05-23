@@ -1,26 +1,58 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useFindById } from "../hooks/useFindById";
 import ReviewList from "./ReviewList";
 import WriteReview from "./WriteReview";
+import {
+  addToUserFavorites,
+  removeFromUserFavorites,
+  getUserFavorites,
+} from "../../backend/db_services";
+import { useAuth } from "../../backend/authContext";
 
 const MoviePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { result, findById, loading, error } = useFindById();
   const navigate = useNavigate();
+  const { user, loading: userLoading } = useAuth();
+  const [favorite, setFavorite] = useState<boolean>(false);
 
   useEffect(() => {
-    if (id) {
+    const loadMovieAndFavorites = async () => {
+      if (!id) return;
+
       const cachedMovie = sessionStorage.getItem(`movie_${id}`);
       if (cachedMovie) {
         findById(id, JSON.parse(cachedMovie));
       } else {
-        findById(id).then((data) => {
-          sessionStorage.setItem(`movie_${id}`, JSON.stringify(data));
-        });
+        const data = await findById(id);
+        sessionStorage.setItem(`movie_${id}`, JSON.stringify(data));
       }
+
+      if (user) {
+        const favorites = await getUserFavorites();
+        if (favorites.includes(id)) {
+          setFavorite(true);
+        }
+      }
+    };
+
+    loadMovieAndFavorites();
+  }, [id, user]);
+
+  const handleAddToFavorites = async () => {
+    try {
+      if (favorite) {
+        setFavorite(false);
+        await removeFromUserFavorites(id!);
+      } else {
+        await addToUserFavorites(id!);
+        setFavorite(true);
+      }
+    } catch (err: any) {
+      alert(err.message || "You can only have max 30 favorites.");
     }
-  }, [id]);
+  };
 
   if (loading) return <p>Loading movie...</p>;
   if (error) return <p>Error loading movie</p>;
@@ -64,14 +96,22 @@ const MoviePage: React.FC = () => {
               </div>
             )}
           </div>
-          <button
-            onClick={() =>
-              result.trailer && window.open(result.trailer, "_blank")
-            }
-            className="px-4 py-2 mt-auto bg-blue-600 hover:bg-blue-500 text-white rounded transition duration-300"
-          >
-            Watch Trailer
-          </button>
+          <div className="">
+            <button
+              onClick={() =>
+                result.trailer && window.open(result.trailer, "_blank")
+              }
+              className="px-4 py-2 mt-auto mr-2 bg-blue-600 hover:bg-blue-500 text-white rounded transition duration-300"
+            >
+              Watch Trailer
+            </button>
+            <button
+              onClick={handleAddToFavorites}
+              className="px-4 py-2 mt-auto ml-2 bg-blue-600 hover:bg-blue-500 text-white rounded transition duration-300"
+            >
+              {favorite ? "Remove favorite" : "Add to favorites"}
+            </button>
+          </div>
         </div>
       </div>
       <div className="bg-gray-800">
