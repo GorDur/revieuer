@@ -69,6 +69,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [ratingValues, setRatingValues] = useState<number[]>([MIN, MAX]);
+  const [showGenres, setShowGenres] = useState(false);
 
   const handleSearch = () => {
     if (searchQuery.trim() !== "") {
@@ -120,15 +121,11 @@ const SideMenu: React.FC<SideMenuProps> = ({
 
   return (
     <aside
-      className="w-64 h-screen p-4 overflow-y-auto bg-gray-500"
+      className="w-64 h-screen p-4 overflow-y-auto bg-[#a3a3a3]"
       style={{
         height: "calc(100vh - 64px)",
       }}
     >
-      <div className="mt-2 pb-5">
-        <StyledButton name="Show Start Movies" onClick={handleReset} />
-      </div>
-
       <div>
         <Search
           value={searchQuery}
@@ -141,22 +138,58 @@ const SideMenu: React.FC<SideMenuProps> = ({
       </div>
 
       <div className="mt-6">
-        <h3 className="font-semibold mb-2">Genres</h3>
-        <div className="flex flex-wrap gap-2">
-          {genres.map((genre) => (
-            <GenreButton
-              key={genre.genre}
-              name={genre.genre}
-              selected={selectedGenres.includes(genre.genre)}
-              onClick={() => handleGenreToggle(genre.genre)}
-            />
-          ))}
+        <div
+          onClick={() => setShowGenres((prev) => !prev)}
+          className="flex items-center justify-between cursor-pointer font-semibold mb-2 transition ease-in-out duration-200"
+        >
+          <h3 className="text-base">Genres</h3>
+          <span className="text-lg">{showGenres ? "-" : "+"}</span>
         </div>
+
+        {showGenres && (
+          <div className="flex flex-wrap gap-2 overflow-y-auto p-2 rounded">
+            {genres.map((genre) => (
+              <span
+                key={genre.genre}
+                onClick={() => handleGenreToggle(genre.genre)}
+                className={`text-sm px-3 py-1 rounded-full border ${
+                  selectedGenres.includes(genre.genre)
+                    ? "bg-[#008001] text-white"
+                    : "bg-gray-100 text-black hover:bg-gray-200"
+                }`}
+              >
+                {genre.genre}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {selectedGenres.length > 0 && (
+          <div className="mt-3">
+            <h4 className="text-sm font-semibold mb-1">Selected:</h4>
+            <div className="flex flex-wrap gap-2">
+              {selectedGenres.map((genre) => (
+                <span
+                  key={genre}
+                  className="text-sm bg-[#008001] text-white px-3 py-1 rounded-full flex items-center"
+                >
+                  {genre}
+                  <span
+                    onClick={() => handleGenreToggle(genre)}
+                    className="ml-1 text-xs cursor-pointer hover:text-gray-300"
+                  >
+                    ×
+                  </span>
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="mt-6">
         <h3 className="font-semibold mb-2">Rating</h3>
-        <div className="text-sm text-gray-700 text-center mb-2">
+        <div className="text-sm text-white text-center mb-2">
           {ratingValues[0]} - {ratingValues[1]}
         </div>
         <div className="w-4/5 mx-auto">
@@ -186,7 +219,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
                 style={{
                   height: "16px",
                   width: "16px",
-                  backgroundColor: "#4A90E2",
+                  backgroundColor: "#008001",
                   borderRadius: "50%",
                   boxShadow: "0 0 2px rgba(0,0,0,0.6)",
                   ...props.style,
