@@ -6,6 +6,7 @@ import {
   THUMBNAIL_HEIGHT,
   IMAGE_HEIGHT,
 } from "../assets/constants";
+import { ImageWithFallback } from "./ImageWithFallback";
 
 interface MovieThumbnailProps {
   id: string;
@@ -19,8 +20,8 @@ const MovieThumbnail: React.FC<MovieThumbnailProps> = memo(({ id, title }) => {
     findById(id);
   }, [id]);
 
-  const imageUrl =
-    result?.image_url || "https://via.placeholder.com/150x220?text=No+Image";
+  const imageUrl = result?.image_url;
+  const fallbackUrl = "https://fakeimg.pl/150x220?text=No+Image";
 
   return (
     <Link to={`/${id}`}>
@@ -28,11 +29,11 @@ const MovieThumbnail: React.FC<MovieThumbnailProps> = memo(({ id, title }) => {
         className="rounded-xl overflow-hidden shadow-md bg-white hover:border border-gray-100 transition"
         style={{ width: THUMBNAIL_WIDTH, height: THUMBNAIL_HEIGHT }}
       >
-        <img
-          src={imageUrl}
-          alt={title}
-          className="object-cover"
-          style={{ width: "100%", height: IMAGE_HEIGHT }}
+        <ImageWithFallback
+          imageUrl2={imageUrl}
+          fallbackUrl={fallbackUrl}
+          title2={title}
+          height={IMAGE_HEIGHT}
         />
         <div className="p-2 flex-grow flex flex-col justify-between">
           <h3 className="text-base font-semibold text-black whitespace-nowrap overflow-hidden text-ellipsis w-full">
