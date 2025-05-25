@@ -1,17 +1,43 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import { getReviews, voteOnReview } from "../../backend/db_services";
 import { auth } from "../../backend/firebase";
+import { ref, get } from "firebase/database";
+import { db } from "../../backend/firebase";
 
 const ReviewList: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const [reviews, setReviews] = useState<Record<string, any>>({});
+  const [userProfiles, setUserProfiles] = useState<Record<string, { username: string; photoBase64?: string }>>({});
+  const requestedProfiles = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    if (id) {
-      getReviews(id, setReviews);
-    }
-  }, [id]);
+    if (!id) return
+
+    getReviews(id, (data) => {
+      setReviews(data)
+
+      Object.keys(data).forEach((userId) => {
+        if (requestedProfiles.current.has(userId)) return
+        requestedProfiles.current.add(userId)
+
+        get(ref(db, `users/${userId}`))
+          .then(snap => {
+            const profile = snap.val()
+            if (profile) {
+              setUserProfiles(prev => ({
+                ...prev,
+                [userId]: {
+                  username: profile.username,
+                  photoBase64: profile.photoBase64
+                }
+              }))
+            }
+          })
+          .catch(console.error)
+      })
+    })
+  }, [id])
 
   const handleVote = (user_id: string, vote: 1 | -1) => {
     voteOnReview(id!, user_id, vote)
@@ -29,10 +55,23 @@ const ReviewList: React.FC = () => {
           const currentUid = auth.currentUser?.uid;
           const alreadyVoted = !!(currentUid && review.voted_users?.[currentUid] !== undefined);
           const isAuthor = !!(currentUid && user_id === currentUid);
+          const profile = userProfiles[user_id];
+
 
           return (
             <div key={user_id} className="text-white bg-slate-900 p-3 rounded mb-3">
-              <p>{review.email}: {review.review}</p>
+              {/* <p>{review.email}: {review.review}</p> */}
+              <div className="flex items-center gap-3 mb-2">
+                {profile?.photoBase64 && (
+                  <img
+                    src={profile.photoBase64}
+                    alt="Profile"
+                    className="w-8 h-8 rounded-full object-cover border"
+                  />
+                )}
+                <span className="font-semibold">{profile?.username || "Unknown User"}</span>
+              </div>
+              <p className="text-sm">{review.review}</p>
               <div className="flex items-center mt-1">
                 {currentUid ? (
                   <>
@@ -74,3 +113,4 @@ const ReviewList: React.FC = () => {
 };
 
 export default ReviewList;
+
