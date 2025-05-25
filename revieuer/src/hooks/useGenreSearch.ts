@@ -1,17 +1,18 @@
 import { useState } from "react";
+import { Movie } from "./useFindById";
+import { SearchResult } from "./useMovieSearch";
 
-export interface FilterResult {
-  imdb_id: string;
-  title: string;
+interface ApiResponse {
+  results: SearchResult[];
 }
 
-export function useFilterMovies() {
-  const [results, setResults] = useState<FilterResult[]>([]);
+export function useGenreSearch() {
+  const [results, setResults] = useState<Movie[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<null | string>(null);
 
-  const filterMovies = async (genre: string) => {
-    if (!genre) return;
+  const searchGenreOnly = async (baseGenre: string) => {
+    if (!baseGenre) return;
 
     const options = {
       method: "GET",
@@ -26,13 +27,12 @@ export function useFilterMovies() {
 
     try {
       const url = `https://moviesminidatabase.p.rapidapi.com/movie/byGen/${encodeURIComponent(
-        genre
+        baseGenre
       )}/`;
       const response = await fetch(url, options);
-      const result = await response.json();
+      const result = (await response.json()) as ApiResponse;
       const data = result?.results || [];
-      setResults(data);
-      console.log("Search results:", data);
+      setResults(data as Movie[]);
     } catch (err) {
       setError("Failed to fetch movies");
       console.error(err);
@@ -41,5 +41,5 @@ export function useFilterMovies() {
     }
   };
 
-  return { results, filterMovies, loading, error };
+  return { searchGenreOnly, results, loading, error };
 }

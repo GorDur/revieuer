@@ -6,47 +6,71 @@ import SideMenu from "../components/SideMenu";
 import MoviePage from "../components/MoviePage";
 import MovieList from "../components/MovieList";
 import { Filters } from "../components/SideMenu";
+import { useGenreSearch } from "../hooks/useGenreSearch";
+import { Movie } from "../hooks/useFindById";
+import { filterMoviesLocally } from "../hooks/filterMovies";
+import { getMovieDetailsById } from "../hooks/getMovieDetailsById";
 
 const MovieView: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const navigate = useNavigate();
+
   const { searchMovies, results, loading, error } = useMovieSearch();
   const { startResults, startMovies, startLoading, startError } =
     useStartMovies();
+  const {
+    searchGenreOnly,
+    results: genreResults,
+    loading: genreLoading,
+    error: genreError,
+  } = useGenreSearch();
+
+  const [filteredGenreResults, setFilteredGenreResults] = useState<Movie[]>([]);
+  const [hasFilteredGenreSearchRun, setHasFilteredGenreSearchRun] =
+    useState(false);
 
   const [hasSearched, setHasSearched] = useState(false);
   const [filters, setFilters] = useState<Filters>({
     genres: [],
     ratingRange: { min: 0, max: 10 },
   });
-
-  const moviesToShow = hasSearched ? results : startResults;
-
   const [searchTerm, setSearchTerm] = useState("");
 
   const isFirstLoad = useRef(true);
 
+  // Load initial movies
   useEffect(() => {
     if (isFirstLoad.current) {
       startMovies();
       isFirstLoad.current = false;
     }
-  }, []);
+  }, [startMovies]);
 
+  // Trigger search from input
   const handleSearch = useCallback(
     async (query: string) => {
       setHasSearched(true);
       setSearchTerm(query);
-      await searchMovies(query);
+      await searchMovies(query, filters); // use current filters
       navigate("/");
     },
-    [navigate, searchMovies]
+    [navigate, searchMovies, filters]
   );
 
+  // Apply filters from the UI
   const handleApplyFilters = async (newFilters: Filters) => {
     setFilters(newFilters);
-    console.log("filters:", newFilters);
-    await searchMovies(searchTerm, newFilters);
+
+    if (searchTerm.trim()) {
+      // Search term exists — use regular search
+      await searchMovies(searchTerm, newFilters);
+    } else if (newFilters.genres.length > 0) {
+      // No search term — fetch by first genre
+      const baseGenre = newFilters.genres[0];
+      await searchGenreOnly(baseGenre);
+    }
+
+    setHasSearched(true);
     navigate("/");
   };
 
@@ -54,15 +78,66 @@ const MovieView: React.FC = () => {
     setHasSearched(false);
     setFilters({ genres: [], ratingRange: { min: 0, max: 10 } });
     setSearchTerm("");
+    setFilteredGenreResults([]);
     startMovies();
   };
+
+  useEffect(() => {
+    const enrichAndFilter = async () => {
+      if (!searchTerm && filters.genres.length > 0 && genreResults.length > 0) {
+        const enriched: Movie[] = [];
+
+        const top20 = genreResults.slice(0, 20);
+
+        for (const basic of top20) {
+          try {
+            const detailed = await getMovieDetailsById(basic.imdb_id);
+            if (detailed) {
+              enriched.push(detailed);
+            }
+          } catch (err) {
+            console.error(`Error fetching details for ${basic.imdb_id}:`, err);
+          }
+        }
+
+        const localFilters = {
+          ...filters,
+          genres: filters.genres.slice(1), // exclude first genre used in search
+        };
+        const filtered = filterMoviesLocally(enriched, localFilters);
+        setFilteredGenreResults(filtered);
+        setHasFilteredGenreSearchRun(true);
+      }
+    };
+
+    enrichAndFilter();
+  }, [genreResults, filters, searchTerm, setFilteredGenreResults]);
+
+  // Determine which results to show
+  const moviesToShow = (() => {
+    if (searchTerm.trim()) return results;
+    if (filters.genres.length > 0) return filteredGenreResults;
+    return startResults;
+  })();
+
+  const isLoading = searchTerm
+    ? loading
+    : filters.genres.length > 0
+    ? genreLoading
+    : startLoading;
+
+  const anyError = searchTerm
+    ? error
+    : filters.genres.length > 0
+    ? genreError
+    : startError;
 
   return (
     <div className="flex h-full w-full bg-gray-800 overflow-x-hidden">
       <SideMenu
         onSearch={handleSearch}
-        loading={!hasSearched ? loading : startLoading}
-        error={!hasSearched ? error : startError}
+        loading={isLoading}
+        error={anyError}
         onApplyFilters={handleApplyFilters}
         onResetMovies={handleResetFilters}
       />
@@ -72,8 +147,17 @@ const MovieView: React.FC = () => {
       >
         {id ? (
           <MoviePage />
-        ) : (hasSearched ? loading : startLoading) ? (
+        ) : isLoading ? (
           <p>Loading movies...</p>
+        ) : !searchTerm && filters.genres.length > 0 ? (
+          <>
+            <MovieList results={filteredGenreResults} />
+            {hasFilteredGenreSearchRun && filteredGenreResults.length === 0 && (
+              <p className="text-white mt-4">
+                No movies found matching all selected genres and filters.
+              </p>
+            )}
+          </>
         ) : (
           <MovieList results={moviesToShow} />
         )}
