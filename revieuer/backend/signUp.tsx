@@ -47,11 +47,11 @@ const Signup: React.FC<Props> = ({ onSuccess }) => {
     <form onSubmit={onSubmit} className="space-y-4">
       
       <div className="flex flex-col">
-        <label className="text-white mb-2">Full Name</label>
+        <label className="text-white mb-2">Username</label>
         <input
           className="p-2 rounded"
           type="text"
-          placeholder="Your full name"
+          placeholder="Your username"
           value={fullName}
           onChange={(e) => setFullName(e.target.value)}
           required
