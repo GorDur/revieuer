@@ -173,7 +173,7 @@ const MovieView: React.FC = () => {
         <>
           {noResults && (
             <p className="text-white mt-4">
-              No movies found matching all selected genres and filters.
+              No movies found matching search query.
             </p>
           )}
           <MovieList results={results} />
