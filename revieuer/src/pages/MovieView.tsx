@@ -140,6 +140,50 @@ const MovieView: React.FC = () => {
     ? genreError
     : startError;
 
+  // Rendering logic
+  const showGenreOnly = filters.genres.length > 0 && !searchTerm.trim();
+  const showSearchResults = searchTerm.trim() !== "";
+  const showStartResults = !showGenreOnly && !showSearchResults;
+
+  const noFilteredResults =
+    hasFilteredGenreSearchRun && filteredGenreResults.length === 0;
+
+  const noResults = hasSearched && results.length === 0;
+
+  const renderContent = () => {
+    if (isLoading) {
+      return <p className="text-white">Loading movies...</p>;
+    }
+
+    if (showGenreOnly) {
+      return (
+        <>
+          {noFilteredResults && (
+            <p className="text-white mt-4">
+              No movies found matching all selected genres and filters.
+            </p>
+          )}
+          <MovieList results={filteredGenreResults} />
+        </>
+      );
+    }
+
+    if (showSearchResults) {
+      return (
+        <>
+          {noResults && (
+            <p className="text-white mt-4">
+              No movies found matching all selected genres and filters.
+            </p>
+          )}
+          <MovieList results={results} />
+        </>
+      );
+    }
+
+    if (showStartResults) return <MovieList results={startResults} />;
+  };
+
   return (
     <div className="flex h-full w-full bg-gray-800 overflow-x-hidden">
       <SideMenu
@@ -156,22 +200,7 @@ const MovieView: React.FC = () => {
         className="flex-1 overflow-y-auto p-4"
         style={{ height: "calc(100vh - 64px)" }}
       >
-        {id ? (
-          <MoviePage />
-        ) : isLoading ? (
-          <p className="text-white">Loading movies...</p>
-        ) : !searchTerm && filters.genres.length > 0 ? (
-          <>
-            <MovieList results={filteredGenreResults} />
-            {hasFilteredGenreSearchRun && filteredGenreResults.length === 0 && (
-              <p className="text-white mt-4">
-                No movies found matching all selected genres and filters.
-              </p>
-            )}
-          </>
-        ) : (
-          <MovieList results={moviesToShow} />
-        )}
+        {id ? <MoviePage /> : renderContent()}
       </div>
     </div>
   );
