@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 
 export interface Movie {
   imdb_id: string;
@@ -19,7 +19,7 @@ export function useFindById() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<null | string>(null);
 
-  const findById = async (ID: string, data?: Movie) => {
+  const findById = useCallback(async (ID: string, data?: Movie) => {
     if (!ID) return;
 
     // If data is already passed (from cache), use it
@@ -69,7 +69,7 @@ export function useFindById() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   return { result, findById, loading, error };
 }
