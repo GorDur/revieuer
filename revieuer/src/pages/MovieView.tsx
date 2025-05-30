@@ -30,6 +30,7 @@ const MovieView: React.FC = () => {
     useState(false);
 
   const [hasSearched, setHasSearched] = useState(false);
+  const [isEnriching, setIsEnriching] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<Filters>({
     genres: [],
@@ -90,6 +91,7 @@ const MovieView: React.FC = () => {
   useEffect(() => {
     const enrichAndFilter = async () => {
       if (!searchTerm && filters.genres.length > 0 && genreResults.length > 0) {
+        setIsEnriching(true);
         const enriched: Movie[] = [];
 
         const top20 = genreResults.slice(0, 20);
@@ -112,6 +114,7 @@ const MovieView: React.FC = () => {
         const filtered = filterMoviesLocally(enriched, localFilters);
         setFilteredGenreResults(filtered);
         setHasFilteredGenreSearchRun(true);
+        setIsEnriching(false);
       }
     };
 
@@ -128,7 +131,7 @@ const MovieView: React.FC = () => {
   const isLoading = searchTerm
     ? loading
     : filters.genres.length > 0
-    ? genreLoading
+    ? genreLoading || isEnriching
     : startLoading;
 
   const anyError = searchTerm
