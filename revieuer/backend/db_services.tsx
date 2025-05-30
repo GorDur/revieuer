@@ -66,11 +66,16 @@ export async function removeFromUserFavorites(imdb_id: string): Promise<void> {
   });
 }
 
-export async function getUserFavorites() {
+export async function getUserFavorites(
+  otherUser: string | undefined = undefined
+) {
   const user = auth.currentUser;
   if (!user) throw new Error("Not signed in");
 
-  const favRef = ref(db, `users/${user.uid}/favorites`);
+  const favRef = ref(
+    db,
+    `users/${!otherUser ? user.uid : otherUser}/favorites`
+  );
   const snapshot = await get(favRef);
 
   if (!snapshot.exists()) return [];
@@ -91,14 +96,16 @@ export function addReview(imdb_id: string, reviewText: string) {
   });
 }
 
-export function getReviews(imdb_id: string, callback: (data: Record<string, any>) => void) {
+export function getReviews(
+  imdb_id: string,
+  callback: (data: Record<string, any>) => void
+) {
   const reviewsRef = ref(db, `movies/${imdb_id}/reviews/`);
   onValue(reviewsRef, (snap) => {
     const data = snap.val();
     callback(data || {});
   });
 }
-
 
 /**
  * Cast a one-time +1 or -1 vote on a review.

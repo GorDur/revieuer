@@ -5,7 +5,7 @@ import AuthPage from "./pages/AuthPage";
 import MovieView from "./pages/MovieView.tsx";
 import Header from "./components/Header.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";
-import SettingsPage from './pages/SettingsPage.tsx';
+import SettingsPage from "./pages/SettingsPage.tsx";
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -24,6 +24,7 @@ export default function App() {
             path="/profile"
             element={user ? <ProfilePage /> : <Navigate to="/auth" replace />}
           />
+          <Route path="/profile/:uid" element={<ProfilePage />} />
           <Route
             path="/settings"
             element={user ? <SettingsPage /> : <Navigate to="/auth" replace />}

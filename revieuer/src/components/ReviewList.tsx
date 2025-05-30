@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 import { getReviews, voteOnReview } from "../../backend/db_services";
 import { auth } from "../../backend/firebase";
 import { ref, get } from "firebase/database";
@@ -8,43 +8,45 @@ import { db } from "../../backend/firebase";
 const ReviewList: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const [reviews, setReviews] = useState<Record<string, any>>({});
-  const [userProfiles, setUserProfiles] = useState<Record<string, { username: string; photoBase64?: string }>>({});
+  const [userProfiles, setUserProfiles] = useState<
+    Record<string, { username: string; photoBase64?: string }>
+  >({});
   const requestedProfiles = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    if (!id) return
+    if (!id) return;
 
     getReviews(id, (data) => {
-      setReviews(data)
+      setReviews(data);
 
       Object.keys(data).forEach((userId) => {
-        if (requestedProfiles.current.has(userId)) return
-        requestedProfiles.current.add(userId)
+        if (requestedProfiles.current.has(userId)) return;
+        requestedProfiles.current.add(userId);
 
         get(ref(db, `users/${userId}`))
-          .then(snap => {
-            const profile = snap.val()
+          .then((snap) => {
+            const profile = snap.val();
             if (profile) {
-              setUserProfiles(prev => ({
+              setUserProfiles((prev) => ({
                 ...prev,
                 [userId]: {
                   username: profile.username,
-                  photoBase64: profile.photoBase64
-                }
-              }))
+                  photoBase64: profile.photoBase64,
+                },
+              }));
             }
           })
-          .catch(console.error)
-      })
-    })
-  }, [id])
+          .catch(console.error);
+      });
+    });
+  }, [id]);
 
   const handleVote = (user_id: string, vote: 1 | -1) => {
     voteOnReview(id!, user_id, vote)
-    .then(() => {
-      getReviews(id!, setReviews); // re-fetch to get actual result from Firebase
-    })
-    .catch((err) => console.error("Failed to vote:", err));
+      .then(() => {
+        getReviews(id!, setReviews); // re-fetch to get actual result from Firebase
+      })
+      .catch((err) => console.error("Failed to vote:", err));
   };
 
   return (
@@ -53,24 +55,32 @@ const ReviewList: React.FC = () => {
       {Object.entries(reviews).length > 0 ? (
         Object.entries(reviews).map(([user_id, review]) => {
           const currentUid = auth.currentUser?.uid;
-          const alreadyVoted = !!(currentUid && review.voted_users?.[currentUid] !== undefined);
+          const alreadyVoted = !!(
+            currentUid && review.voted_users?.[currentUid] !== undefined
+          );
           const isAuthor = !!(currentUid && user_id === currentUid);
           const profile = userProfiles[user_id];
 
-
           return (
-            <div key={user_id} className="text-white bg-slate-900 p-3 rounded mb-3">
+            <div
+              key={user_id}
+              className="text-white bg-slate-900 p-3 rounded mb-3"
+            >
               {/* <p>{review.email}: {review.review}</p> */}
-              <div className="flex items-center gap-3 mb-2">
-                {profile?.photoBase64 && (
-                  <img
-                    src={profile.photoBase64}
-                    alt="Profile"
-                    className="w-8 h-8 rounded-full object-cover border"
-                  />
-                )}
-                <span className="font-semibold">{profile?.username || "Unknown User"}</span>
-              </div>
+              <Link to={`/profile/${user_id}`}>
+                <div className="flex items-center gap-3 mb-2">
+                  {profile?.photoBase64 && (
+                    <img
+                      src={profile.photoBase64}
+                      alt="Profile"
+                      className="w-8 h-8 rounded-full object-cover border"
+                    />
+                  )}
+                  <span className="font-semibold">
+                    {profile?.username || "Unknown User"}
+                  </span>
+                </div>
+              </Link>
               <p className="text-sm">{review.review}</p>
               <div className="flex items-center mt-1">
                 {currentUid ? (
@@ -97,7 +107,9 @@ const ReviewList: React.FC = () => {
               </div>
 
               {isAuthor && (
-                <p className="text-xs text-gray-400 mt-1">You wrote this review.</p>
+                <p className="text-xs text-gray-400 mt-1">
+                  You wrote this review.
+                </p>
               )}
               {alreadyVoted && !isAuthor && (
                 <p className="text-xs text-gray-400 mt-1">You already voted.</p>
@@ -113,4 +125,3 @@ const ReviewList: React.FC = () => {
 };
 
 export default ReviewList;
-
