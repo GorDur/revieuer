@@ -121,13 +121,6 @@ const MovieView: React.FC = () => {
     enrichAndFilter();
   }, [genreResults, filters, searchTerm, setFilteredGenreResults]);
 
-  // Determine which results to show
-  const moviesToShow = (() => {
-    if (searchTerm.trim()) return results;
-    if (filters.genres.length > 0) return filteredGenreResults;
-    return startResults;
-  })();
-
   const isLoading = searchTerm
     ? loading
     : filters.genres.length > 0

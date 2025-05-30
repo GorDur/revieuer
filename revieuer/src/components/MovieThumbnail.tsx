@@ -18,7 +18,7 @@ const MovieThumbnail: React.FC<MovieThumbnailProps> = memo(({ id, title }) => {
 
   useEffect(() => {
     findById(id);
-  }, [id]);
+  }, [id, findById]);
 
   const imageUrl = result?.image_url;
   const fallbackUrl =

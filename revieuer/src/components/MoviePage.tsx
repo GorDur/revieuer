@@ -38,7 +38,7 @@ const MoviePage: React.FC = () => {
     };
 
     loadMovieAndFavorites();
-  }, [id, user]);
+  }, [id, user, findById]);
 
   const handleAddToFavorites = async () => {
     try {
