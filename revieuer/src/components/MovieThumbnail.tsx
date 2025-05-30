@@ -21,7 +21,8 @@ const MovieThumbnail: React.FC<MovieThumbnailProps> = memo(({ id, title }) => {
   }, [id]);
 
   const imageUrl = result?.image_url;
-  const fallbackUrl = "https://fakeimg.pl/150x220?text=No+Image";
+  const fallbackUrl =
+    "https://fakeimg.deblan.org/150x220/aaa/fff&text=No+image";
 
   return (
     <Link to={`/${id}`}>

@@ -72,6 +72,10 @@ const MoviePage: React.FC = () => {
           src={result.image_url}
           alt={result.title}
           className="w-full h-auto rounded-lg shadow-md"
+          onError={(e) =>
+            (e.currentTarget.src =
+              "https://fakeimg.deblan.org/150x220/aaa/fff&text=No+image")
+          }
         />
         <div className="flex flex-col justify-between">
           <div>

@@ -13,9 +13,9 @@ export const ImageWithFallback = ({
 
     const img = new Image();
     img.src = imageUrl2;
+    img.onerror = () => setSrc(fallbackUrl);
     img.onload = () => setSrc(imageUrl2);
-    // stays as fallback if it fails
-  }, [imageUrl2]);
+  }, [imageUrl2, fallbackUrl]);
 
   return (
     <img
@@ -23,6 +23,9 @@ export const ImageWithFallback = ({
       alt={title2}
       className="object-cover"
       style={{ width: "100%", height: height }}
+      onError={() => {
+        setSrc(fallbackUrl);
+      }}
     />
   );
 };
