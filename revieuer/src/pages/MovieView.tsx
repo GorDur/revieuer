@@ -30,6 +30,7 @@ const MovieView: React.FC = () => {
     useState(false);
 
   const [hasSearched, setHasSearched] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const [filters, setFilters] = useState<Filters>({
     genres: [],
     ratingRange: { min: 0, max: 10 },
@@ -58,12 +59,16 @@ const MovieView: React.FC = () => {
   );
 
   // Apply filters from the UI
-  const handleApplyFilters = async (newFilters: Filters) => {
+  const handleApplyFilters = async (
+    newFilters: Filters,
+    currentSearch: string
+  ) => {
     setFilters(newFilters);
 
     if (searchTerm.trim()) {
       // Search term exists — use regular search
-      await searchMovies(searchTerm, newFilters);
+      setSearchTerm(currentSearch);
+      await searchMovies(currentSearch, newFilters);
     } else if (newFilters.genres.length > 0) {
       // No search term — fetch by first genre
       const baseGenre = newFilters.genres[0];
@@ -136,11 +141,14 @@ const MovieView: React.FC = () => {
     <div className="flex h-full w-full bg-gray-800 overflow-x-hidden">
       <SideMenu
         onSearch={handleSearch}
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
         loading={isLoading}
         error={anyError}
         onApplyFilters={handleApplyFilters}
         onResetMovies={handleResetFilters}
       />
+
       <div
         className="flex-1 overflow-y-auto p-4"
         style={{ height: "calc(100vh - 64px)" }}
@@ -148,7 +156,7 @@ const MovieView: React.FC = () => {
         {id ? (
           <MoviePage />
         ) : isLoading ? (
-          <p>Loading movies...</p>
+          <p className="text-white">Loading movies...</p>
         ) : !searchTerm && filters.genres.length > 0 ? (
           <>
             <MovieList results={filteredGenreResults} />

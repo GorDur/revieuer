@@ -51,22 +51,25 @@ const MAX = 10;
 
 type SideMenuProps = {
   onSearch: (query: string) => Promise<void>;
+  searchQuery: string;
+  setSearchQuery: React.Dispatch<React.SetStateAction<string>>;
   backgroundColor?: string;
   loading: boolean;
   error: string | null;
-  onApplyFilters: (newFilters: Filters) => void;
+  onApplyFilters: (newFilters: Filters, currentSearch: string) => void;
   onResetMovies: () => void;
 };
 
 const SideMenu: React.FC<SideMenuProps> = ({
-  onSearch, // include this in destructuring
+  onSearch,
+  searchQuery,
+  setSearchQuery,
   backgroundColor = "#a3a3a3",
   loading,
   error,
   onApplyFilters,
   onResetMovies,
 }) => {
-  const [searchQuery, setSearchQuery] = useState("");
   const [selectedGenres, setSelectedGenres] = useState<string[]>([]);
   const [ratingValues, setRatingValues] = useState<number[]>([MIN, MAX]);
   const [showGenres, setShowGenres] = useState(false);
@@ -109,10 +112,10 @@ const SideMenu: React.FC<SideMenuProps> = ({
     };
 
     console.log("Applying filters:", filters);
-    onApplyFilters(filters);
+    onApplyFilters(filters, searchQuery);
   };
 
-  const handleReset = () => {
+  const handleResetFilters = () => {
     setSearchQuery("");
     setSelectedGenres([]);
     setRatingValues([MIN, MAX]);
@@ -233,6 +236,11 @@ const SideMenu: React.FC<SideMenuProps> = ({
       <div className="mt-6">
         <h3 className="font-semibold mb-2">Apply filters</h3>
         <StyledButton name="Apply" onClick={handleApplyFilters} />
+      </div>
+
+      <div className="mt-6">
+        <h3 className="font-semibold mb-2">Reset filters</h3>
+        <StyledButton name="Reset" onClick={handleResetFilters} />
       </div>
     </aside>
   );
