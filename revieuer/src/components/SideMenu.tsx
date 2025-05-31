@@ -1,6 +1,5 @@
 import React, { useCallback, useState } from "react";
 import { Range } from "react-range";
-import GenreButton from "./GenreButton";
 import StyledButton from "./StyledButton";
 import Search from "./Search";
 
@@ -17,33 +16,33 @@ export type Filters = {
 };
 
 const genres: Genre[] = [
+  { genre: "Action" },
+  { genre: "Adult" },
   { genre: "Adventure" },
+  { genre: "Animation" },
+  { genre: "Biography" },
+  { genre: "Comedy" },
+  { genre: "Crime" },
+  { genre: "Documentary" },
+  { genre: "Drama" },
   { genre: "Family" },
   { genre: "Fantasy" },
-  { genre: "Crime" },
-  { genre: "Drama" },
-  { genre: "Comedy" },
-  { genre: "Animation" },
-  { genre: "Sci-Fi" },
-  { genre: "Sport" },
-  { genre: "Action" },
-  { genre: "Thriller" },
-  { genre: "Mystery" },
-  { genre: "Western" },
-  { genre: "Romance" },
-  { genre: "Biography" },
-  { genre: "Horror" },
-  { genre: "War" },
-  { genre: "Musical" },
-  { genre: "History" },
-  { genre: "Music" },
-  { genre: "Documentary" },
-  { genre: "Short" },
-  { genre: "Talk-Show" },
   { genre: "Game-Show" },
-  { genre: "Reality-TV" },
+  { genre: "History" },
+  { genre: "Horror" },
+  { genre: "Music" },
+  { genre: "Musical" },
+  { genre: "Mystery" },
   { genre: "News" },
-  { genre: "Adult" },
+  { genre: "Reality-TV" },
+  { genre: "Romance" },
+  { genre: "Sci-Fi" },
+  { genre: "Short" },
+  { genre: "Sport" },
+  { genre: "Talk-Show" },
+  { genre: "Thriller" },
+  { genre: "War" },
+  { genre: "Western" }
 ];
 
 const MIN = 0;
