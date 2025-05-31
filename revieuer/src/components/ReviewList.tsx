@@ -53,70 +53,74 @@ const ReviewList: React.FC = () => {
     <div className="p-6">
       <h2>Reviews</h2>
       {Object.entries(reviews).length > 0 ? (
-        Object.entries(reviews).map(([user_id, review]) => {
-          const currentUid = auth.currentUser?.uid;
-          const alreadyVoted = !!(
-            currentUid && review.voted_users?.[currentUid] !== undefined
-          );
-          const isAuthor = !!(currentUid && user_id === currentUid);
-          const profile = userProfiles[user_id];
+        Object.entries(reviews)
+          .sort(([, a], [, b]) => (b.votes || 0) - (a.votes || 0))
+          .map(([user_id, review]) => {
+            const currentUid = auth.currentUser?.uid;
+            const alreadyVoted = !!(
+              currentUid && review.voted_users?.[currentUid] !== undefined
+            );
+            const isAuthor = !!(currentUid && user_id === currentUid);
+            const profile = userProfiles[user_id];
 
-          return (
-            <div
-              key={user_id}
-              className="text-white bg-slate-900 p-3 rounded mb-3"
-            >
-              {/* <p>{review.email}: {review.review}</p> */}
-              <Link to={`/profile/${user_id}`}>
-                <div className="flex items-center gap-3 mb-2">
-                  {profile?.photoBase64 && (
-                    <img
-                      src={profile.photoBase64}
-                      alt="Profile"
-                      className="w-8 h-8 rounded-full object-cover border"
-                    />
+            return (
+              <div
+                key={user_id}
+                className="text-white bg-slate-900 p-3 rounded mb-3"
+              >
+                {/* <p>{review.email}: {review.review}</p> */}
+                <Link to={`/profile/${user_id}`}>
+                  <div className="flex items-center gap-3 mb-2">
+                    {profile?.photoBase64 && (
+                      <img
+                        src={profile.photoBase64}
+                        alt="Profile"
+                        className="w-8 h-8 rounded-full object-cover border"
+                      />
+                    )}
+                    <span className="font-semibold">
+                      {profile?.username || "Unknown User"}
+                    </span>
+                  </div>
+                </Link>
+                <p className="text-sm">{review.review}</p>
+                <div className="flex items-center mt-1">
+                  {currentUid ? (
+                    <>
+                      <button
+                        className="text-sm bg-gray-900 disabled:opacity-50"
+                        onClick={() => handleVote(user_id, 1)}
+                        disabled={alreadyVoted || isAuthor}
+                      >
+                        👍
+                      </button>
+                      <button
+                        className="text-sm bg-gray-900 disabled:opacity-50 ml-2"
+                        onClick={() => handleVote(user_id, -1)}
+                        disabled={alreadyVoted || isAuthor}
+                      >
+                        👎
+                      </button>
+                    </>
+                  ) : (
+                    <p className="text-xs text-gray-400">Log in to vote</p>
                   )}
-                  <span className="font-semibold">
-                    {profile?.username || "Unknown User"}
-                  </span>
+                  <span className="ml-4">Score: {review.votes || 0}</span>
                 </div>
-              </Link>
-              <p className="text-sm">{review.review}</p>
-              <div className="flex items-center mt-1">
-                {currentUid ? (
-                  <>
-                    <button
-                      className="text-sm bg-gray-900 disabled:opacity-50"
-                      onClick={() => handleVote(user_id, 1)}
-                      disabled={alreadyVoted || isAuthor}
-                    >
-                      👍
-                    </button>
-                    <button
-                      className="text-sm bg-gray-900 disabled:opacity-50 ml-2"
-                      onClick={() => handleVote(user_id, -1)}
-                      disabled={alreadyVoted || isAuthor}
-                    >
-                      👎
-                    </button>
-                  </>
-                ) : (
-                  <p className="text-xs text-gray-400">Log in to vote</p>
-                )}
-                <span className="ml-4">Score: {review.votes || 0}</span>
-              </div>
 
-              {isAuthor && (
-                <p className="text-xs text-gray-400 mt-1">
-                  You wrote this review.
-                </p>
-              )}
-              {alreadyVoted && !isAuthor && (
-                <p className="text-xs text-gray-400 mt-1">You already voted.</p>
-              )}
-            </div>
-          );
-        })
+                {isAuthor && (
+                  <p className="text-xs text-gray-400 mt-1">
+                    You wrote this review.
+                  </p>
+                )}
+                {alreadyVoted && !isAuthor && (
+                  <p className="text-xs text-gray-400 mt-1">
+                    You already voted.
+                  </p>
+                )}
+              </div>
+            );
+          })
       ) : (
         <p>No reviews found.</p>
       )}
