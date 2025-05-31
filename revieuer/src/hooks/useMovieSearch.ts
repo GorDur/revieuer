@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Filters } from "../components/SideMenu";
 import { Movie } from "./useFindById";
 import { getMovieDetailsById } from "./getMovieDetailsById";
+import { filterMoviesLocally } from "./filterMovies";
 
 export interface SearchResult {
   imdb_id: string;
@@ -63,17 +64,7 @@ export function useMovieSearch() {
 
       const filteredResults = enrichedResults.filter(Boolean) as Movie[];
 
-      const filtered = filteredResults.filter((movie) => {
-        const genreMatch =
-          !filters?.genres.length ||
-          movie.gen.some((g) => filters.genres.includes(g.genre));
-
-        const ratingMatch =
-          movie.rating >= (filters?.ratingRange.min ?? 0) &&
-          movie.rating <= (filters?.ratingRange.max ?? 10);
-
-        return genreMatch && ratingMatch;
-      });
+      const filtered = filterMoviesLocally(filteredResults, filters!);
 
       setResults(filtered.slice(0, 30));
       console.log("Filtered and enriched search results:", filtered);

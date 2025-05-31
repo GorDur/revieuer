@@ -49,6 +49,23 @@ const ReviewList: React.FC = () => {
       .catch((err) => console.error("Failed to vote:", err));
   };
 
+  const renderReviewName = (profile) => {
+    return (
+      <div className="flex items-center gap-3 mb-2">
+        {profile?.photoBase64 && (
+          <img
+            src={profile.photoBase64}
+            alt="Profile"
+            className="w-8 h-8 rounded-full object-cover border"
+          />
+        )}
+        <span className="font-semibold">
+          {profile?.username || "Unknown User"}
+        </span>
+      </div>
+    );
+  };
+
   return (
     <div className="p-6">
       <h2>Reviews</h2>
@@ -68,21 +85,13 @@ const ReviewList: React.FC = () => {
                 key={user_id}
                 className="text-white bg-slate-900 p-3 rounded mb-3"
               >
-                {/* <p>{review.email}: {review.review}</p> */}
-                <Link to={`/profile/${user_id}`}>
-                  <div className="flex items-center gap-3 mb-2">
-                    {profile?.photoBase64 && (
-                      <img
-                        src={profile.photoBase64}
-                        alt="Profile"
-                        className="w-8 h-8 rounded-full object-cover border"
-                      />
-                    )}
-                    <span className="font-semibold">
-                      {profile?.username || "Unknown User"}
-                    </span>
-                  </div>
-                </Link>
+                {currentUid ? (
+                  <Link to={`/profile/${user_id}`}>
+                    {renderReviewName(profile)}
+                  </Link>
+                ) : (
+                  renderReviewName(profile)
+                )}
                 <p className="text-sm">{review.review}</p>
                 <div className="flex items-center mt-1">
                   {currentUid ? (
