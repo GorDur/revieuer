@@ -10,12 +10,12 @@ const WriteReview: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setWritten(true);
 
     if (!reviewText.trim()) {
-      alert("Review cannot be empty");
+      //alert("Review cannot be empty");
       return;
     }
+    setWritten(true);
 
     try {
       addReview(id!, reviewText);
