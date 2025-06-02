@@ -1,3 +1,12 @@
+/*
+  ProfilePage.tsx
+    - MovieList (for favorites, only renders if there is anything to render)
+
+  Shows the profiles of users. One can only get to the settings if there is no uid,
+  which means that we are on another users page (we came from clicking on a review).
+
+*/
+
 import { useEffect, useState } from "react";
 import { ref, onValue } from "firebase/database";
 import { db } from "../../backend/firebase";

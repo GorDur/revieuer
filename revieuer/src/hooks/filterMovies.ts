@@ -1,3 +1,8 @@
+/*
+  Function to filter movies locally using a list of filterMoviesLocally
+  containing both genres and rating ranges.
+*/
+
 import { Movie } from "./useFindById";
 import { Filters } from "../components/SideMenu";
 

@@ -1,3 +1,9 @@
+/*
+  Search.tsx
+
+  Uses a styled input from the `styled` library.
+*/
+
 import React from "react";
 import styled from "styled-components";
 

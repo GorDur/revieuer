@@ -1,3 +1,10 @@
+/*
+  Hook function for when we are searching based on genre. The search results
+  looks the same as in useMovieSearch, so we use SearchResult[] which for each
+  entry only contain the imdb id and title. The result is casted as Movie[] for
+  easier parsing later on in MovieView.
+*/
+
 import { useState } from "react";
 import { Movie } from "./useFindById";
 import { SearchResult } from "./useMovieSearch";

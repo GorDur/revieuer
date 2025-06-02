@@ -1,10 +1,20 @@
+/*
+  Header.tsx
+    - Logo
+    - Home/Profile and LogoutButton or Log in / Sign up LogoutButton
+
+  Buttons change based on if the user is logged in and if the user is onClick
+  their profile page or not.
+  Always visible since it is rendered from App.tsx.
+*/
+
 import React from "react";
 import { useAuth } from "../../backend/authContext";
 import LogoutButton from "../../backend/signOut";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const Header: React.FC = () => {
-  const { user, loading } = useAuth();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
 

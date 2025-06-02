@@ -1,7 +1,14 @@
+/*
+  App.tsx
+    - Header
+    - Routes
+
+  Here we define our routes which are our pages.
+*/
+
 import { Routes, Route /*Link*/, Navigate } from "react-router-dom";
 import { useAuth } from "../backend/authContext.tsx";
 import AuthPage from "./pages/AuthPage";
-// import LogoutButton from "../backend/signOut";
 import MovieView from "./pages/MovieView.tsx";
 import Header from "./components/Header.tsx";
 import ProfilePage from "./pages/ProfilePage.tsx";

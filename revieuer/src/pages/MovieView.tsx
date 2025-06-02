@@ -1,3 +1,13 @@
+/*
+  MovieView.tsx
+    - SideMenu
+    - MovieList or MoviePage
+
+  Depending on the url (is there an id?), we either render MovieList, which shows movies
+  as thumbnails, or MoviePage, which shows a full description of a movie.
+  Here, we have the functions that handle search and applying the filters.
+*/
+
 import { useParams, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useMovieSearch } from "../hooks/useMovieSearch";
@@ -89,6 +99,12 @@ const MovieView: React.FC = () => {
   };
 
   useEffect(() => {
+    /*
+    Here, we enrich and filter results for when we search without search searchTerm
+    and only genre and rating. Basically, we have our genre results (pick top 20)
+    from our genre search, and with that we can apply local filtering with the results
+    of the genres and rating range i filters.
+    */
     const enrichAndFilter = async () => {
       if (!searchTerm && filters.genres.length > 0 && genreResults.length > 0) {
         setIsEnriching(true);
@@ -124,14 +140,14 @@ const MovieView: React.FC = () => {
   const isLoading = searchTerm
     ? loading
     : filters.genres.length > 0
-    ? genreLoading || isEnriching
-    : startLoading;
+      ? genreLoading || isEnriching
+      : startLoading;
 
   const anyError = searchTerm
     ? error
     : filters.genres.length > 0
-    ? genreError
-    : startError;
+      ? genreError
+      : startError;
 
   // Rendering logic
   const showGenreOnly = filters.genres.length > 0 && !searchTerm.trim();
@@ -143,6 +159,10 @@ const MovieView: React.FC = () => {
 
   const noResults = hasSearched && results.length === 0;
 
+  /*
+  For when we render MovieList, we have different results based on what type
+  of search the user has done.
+  */
   const renderContent = () => {
     if (isLoading) {
       return <p className="text-white">Loading movies...</p>;

@@ -1,3 +1,8 @@
+/*
+  Utility function that is similar to findById in useFindById,
+  but not a 'hook', so is easier to use in some cases.
+*/
+
 import { Movie } from "./useFindById";
 
 export async function getMovieDetailsById(imdbId: string): Promise<Movie> {

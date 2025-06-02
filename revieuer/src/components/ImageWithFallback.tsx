@@ -1,3 +1,10 @@
+/*
+  ImageWithFallback.tsx
+
+  Since some of the links for the images are broken, this component
+  uses a placeholder image instead.
+*/
+
 import { useState, useEffect } from "react";
 
 export const ImageWithFallback = ({

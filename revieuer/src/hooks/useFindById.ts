@@ -1,3 +1,10 @@
+/*
+  Main hook function for when we want to get full results for a certain movie
+  based on an imdb id which is provided from searchMovies in useMovieSearch.
+  Here we also have the interface Movie which represents the full movie object
+  with all the data we need through out the code.
+*/
+
 import { useState, useCallback } from "react";
 
 export interface Movie {

@@ -1,3 +1,11 @@
+/*
+  MovieList.tsx
+    - MovieThumbnail (as a grid)
+
+  Here we render the MovieThumbnail components and show them as a grid
+  of search results in MovieView or favorite movies in ProfilePage.
+*/
+
 import React from "react";
 import MovieThumbnail from "./MovieThumbnail";
 import { SearchResult } from "../hooks/useMovieSearch";

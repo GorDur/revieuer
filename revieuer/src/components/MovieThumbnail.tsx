@@ -1,3 +1,14 @@
+/*
+  MovieThumbnail.tsx
+    - ImageWithFallback
+
+  Renders the components for MovieList (used in MovieView and ProfilePage).
+  Each thumbnail gets the imdb id and title from the search result and makes
+  an api request to get the image link.
+  When clicked, goes to MoviePage for that specific movie using the imdb id
+  in the url.
+*/
+
 import React, { useEffect, memo } from "react";
 import { useFindById } from "../hooks/useFindById";
 import { Link } from "react-router-dom";

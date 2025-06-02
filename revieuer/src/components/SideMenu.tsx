@@ -1,3 +1,17 @@
+/*
+  SideMenu.tsx
+    - Search
+    - Genres (as spans)
+    - Range
+    - StyledButton
+
+  This component is renderd from MovieView and is always visible.
+  It contains the search bar, genres (defined here), range for ratingRange
+  and the apply and reset filter buttons.
+  The searching itself is handled a setp up (MovieView) with search function,
+  search term and filters.
+*/
+
 import React, { useCallback, useState } from "react";
 import { Range } from "react-range";
 import StyledButton from "./StyledButton";
@@ -42,7 +56,7 @@ const genres: Genre[] = [
   { genre: "Talk-Show" },
   { genre: "Thriller" },
   { genre: "War" },
-  { genre: "Western" }
+  { genre: "Western" },
 ];
 
 const MIN = 0;
@@ -79,6 +93,9 @@ const SideMenu: React.FC<SideMenuProps> = ({
     }
   };
 
+  /*
+  Used to set a timeout when typing so it does not search right away.
+  */
   const debounce = (func, delay) => {
     let timeout;
     return (...args) => {
@@ -123,7 +140,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
 
   return (
     <aside
-      className="w-64 h-screen p-4 overflow-y-auto bg-[#a3a3a3]"
+      className={`w-64 h-screen p-4 overflow-y-auto bg-[${backgroundColor}]`}
       style={{
         height: "calc(100vh - 64px)",
       }}

@@ -1,3 +1,15 @@
+/*
+  MoviePage.tsx
+    - WriteReview
+    - ReviewList
+
+  Renders the page for a single movie and shows the data retrieved from
+  the api. Here users can also write and vote on reviews.
+  If the data of the movie is already stored in local storage, then
+  we call findById with data and it does not make any unnecessary api
+  calls.
+*/
+
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useFindById } from "../hooks/useFindById";
@@ -25,6 +37,7 @@ const MoviePage: React.FC = () => {
 
       const cachedMovie = sessionStorage.getItem(`movie_${id}`);
       if (cachedMovie) {
+        // If we have cache, use it
         findById(id, JSON.parse(cachedMovie));
       } else {
         const data = await findById(id);

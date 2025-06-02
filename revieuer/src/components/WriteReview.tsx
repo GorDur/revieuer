@@ -1,3 +1,10 @@
+/*
+  WriteReview.tsx
+
+  A text area with a submit button that lets users write and submitted
+  a review which is stored in the database.
+*/
+
 import React, { useState } from "react";
 import { addReview } from "../../backend/db_services";
 import { useParams } from "react-router-dom";

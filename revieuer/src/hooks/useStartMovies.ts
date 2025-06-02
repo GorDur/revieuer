@@ -1,3 +1,9 @@
+/*
+  Hook fo getting the starting movies on the home page. We use the api to
+  get the top 30 rated movies it provides. This is what will be shown if
+  there are no filters or search term.
+*/
+
 import { useState } from "react";
 
 export interface StartMovie {

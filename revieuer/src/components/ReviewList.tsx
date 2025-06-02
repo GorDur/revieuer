@@ -1,3 +1,17 @@
+/*
+  ReviewList.tsx
+
+  Renders reviews coming from the database based on a specific imdb id.
+  For each review, you can: click on the name of the reviewer to go to their
+  profile page, or upvote or downvote the review by pressing the thumbs up
+  or thumbs down buttons, respectively.
+  The reviews are rendered in score order, highest first.
+  For each review we also check if:
+    - the user is not logged in -> not allowed to vote (buttons disabled)
+    - the user has written a review -> not allowed to vote on that reviews
+    - the user has already voted -> not allowed to vote on the same review again
+*/
+
 import React, { useEffect, useState, useRef } from "react";
 import { useParams, Link } from "react-router-dom";
 import { getReviews, voteOnReview } from "../../backend/db_services";

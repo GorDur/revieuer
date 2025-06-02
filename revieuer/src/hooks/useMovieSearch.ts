@@ -1,3 +1,10 @@
+/*
+  Main hook for searching movies using a search term in the search bar.
+  Here, we get the first 100 movies, do an enriching and filtering by getting
+  all of the data from getMovieDetailsById and then filtering the results
+  before finally returning the 20 first matches, to for example MovieView.
+*/
+
 import { useState } from "react";
 import { Filters } from "../components/SideMenu";
 import { Movie } from "./useFindById";
