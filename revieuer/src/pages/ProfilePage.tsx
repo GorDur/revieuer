@@ -74,7 +74,6 @@ export default function ProfilePage() {
   return (
     <div className="flex flex-col items-center w-full h-full bg-gray-800 p-6">
       <div className="w-full max-w-4xl bg-[#008001] p-10 rounded-2xl shadow-lg">
-        <h1 className="text-3xl font-bold mb-8 text-center">Your Profile</h1>
         {photoBase64 && (
           <div className="flex justify-center mb-6">
             <img
@@ -109,7 +108,7 @@ export default function ProfilePage() {
 
       {favoriteMovies.length > 0 && (
         <div className="w-full mt-10">
-          <h2 className="text-2xl font-bold mb-4">Your Favorite Movies</h2>
+          <h2 className="text-2xl font-bold mb-4">Favorite Movies</h2>
           <MovieList results={favoriteMovies} />
         </div>
       )}
