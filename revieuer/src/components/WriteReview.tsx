@@ -5,9 +5,12 @@ import { useParams } from "react-router-dom";
 const WriteReview: React.FC = () => {
   const { id } = useParams<{ id?: string }>();
   const [reviewText, setReviewText] = useState<string>("");
+  const [failedReview, setFailedReview] = useState<boolean>(false);
+  const [written, setWritten] = useState<boolean>(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setWritten(true);
 
     if (!reviewText.trim()) {
       alert("Review cannot be empty");
@@ -16,11 +19,13 @@ const WriteReview: React.FC = () => {
 
     try {
       addReview(id!, reviewText);
-      alert("Review submitted successfully!");
+      // alert("Review submitted successfully!");
       setReviewText("");
+      setFailedReview(false);
     } catch (error) {
       console.error("Error submitting review:", error);
-      alert("Failed to submit review. Try again.");
+      // alert("Failed to submit review. Try again.");
+      setFailedReview(true);
     }
   };
 
@@ -42,6 +47,21 @@ const WriteReview: React.FC = () => {
         >
           Submit Review
         </button>
+        {written ? (
+          failedReview ? (
+            <>
+              <p className="text-red-600">
+                Failed to submit review. Are you logged in?
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="text-white">Review submitted successfully!</p>
+            </>
+          )
+        ) : (
+          <></>
+        )}
       </div>
     </form>
   );
