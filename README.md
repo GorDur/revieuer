@@ -4,6 +4,9 @@ Here is our functional and technological specification for this project in TDDD2
 
 Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 
+## Screencasts
+- Project screencast: [link](https://www.youtube.com/watch?v=phyd0KoeooU)
+
 ## Functional requirements
 
 - Users should be able to log in to review their favorite movie
