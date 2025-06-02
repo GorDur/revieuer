@@ -16,6 +16,8 @@ const MoviePage: React.FC = () => {
   const navigate = useNavigate();
   const { user, loading: userLoading } = useAuth();
   const [favorite, setFavorite] = useState<boolean>(false);
+  const [failFav, setFailFav] = useState<boolean>(false);
+  const [errorMessage, setErrorMessage] = useState<string>("");
 
   useEffect(() => {
     const loadMovieAndFavorites = async () => {
@@ -48,9 +50,13 @@ const MoviePage: React.FC = () => {
       } else {
         await addToUserFavorites(id!);
         setFavorite(true);
+        setFailFav(false);
+        setErrorMessage("");
       }
     } catch (err: any) {
-      alert(err.message || "You can only have max 30 favorites.");
+      setFailFav(true);
+      setErrorMessage(err.message || "You can only have max 30 favorites.");
+      // alert(err.message || "You can only have max 30 favorites.");
     }
   };
 
@@ -115,6 +121,13 @@ const MoviePage: React.FC = () => {
             >
               {favorite ? "Remove favorite" : "Add to favorites"}
             </button>
+            {failFav ? (
+              <>
+                <p className="text-red-500">{errorMessage}</p>
+              </>
+            ) : (
+              <></>
+            )}
           </div>
         </div>
       </div>
