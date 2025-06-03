@@ -140,7 +140,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
 
   return (
     <aside
-      className={`w-64 h-screen p-4 overflow-y-auto bg-[${backgroundColor}]`}
+      className={`w-64 h-screen p-4 overflow-y-auto bg-[#a3a3a3]`}
       style={{
         height: "calc(100vh - 64px)",
       }}
