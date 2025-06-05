@@ -7,6 +7,7 @@ Authors: Gor Durgaryan (gordu962), Johan von Axelson (johvo520)
 ## Screencasts
 - Project screencast: [link](https://www.youtube.com/watch?v=phyd0KoeooU)
 - Johan individual screencast: [link](https://youtu.be/ZPXGlYhG1mw)
+- Gor individual screencast: [link](https://youtu.be/Q_2dPbzWaMc)
 
 ## Functional requirements
 
